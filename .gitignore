@@ -2,9 +2,6 @@ __pycache__/
 *.pyc
 train/.build/
 train/build.log
-train/train.jsonl
-train/val.jsonl
-train/corpus_report.txt
 /program
 /program.s
 /fib*

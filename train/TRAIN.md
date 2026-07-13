@@ -10,6 +10,11 @@ RunPod GPU; the local machine generates the corpus and evaluates the result.
 
 ## 1. Corpus
 
+**The built dataset is committed** (`train.jsonl` / `val.jsonl`, MIT like
+everything here) so you can fine-tune without rebuilding anything. Rebuild
+only to extend it or to re-target another machine — the system prompt baked
+into each example comes from the machine `build_corpus.py` runs on.
+
 - `specs/*.json` — LLM-written micro-program batches (Sonnet/Opus subagents).
   Two shapes: `{"c": ...}` items (C source; assembly is derived via `gcc -S`)
   and `{"asm": ...}` items (hand-written `_start` syscall programs with

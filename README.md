@@ -91,13 +91,25 @@ CALM_URL=https://api.together.xyz/v1 CALM_API_KEY=... \
    up to `--attempts` rounds. The compiler front-end is a neural network
    and the back-end is `cc`.
 
-## The fine-tune
+## The fine-tune (dataset included)
 
 `train/` holds the other half of the joke, played straight: a corpus builder
 that generates micro-programs and **proves every training example** (each one
 is compiled, run twice, rebuilt from its own assembly, and must reproduce its
 output byte-for-byte — 429 examples survived, 1 didn't), plus QLoRA scripts
 to teach a small Gemma to speak fluent GNU as. See `train/TRAIN.md`.
+
+**The built dataset ships in this repo** — use it for anything (MIT):
+
+- `train/train.jsonl` / `train/val.jsonl` — 408 + 21 verified examples as
+  `{"messages": [system, user, assistant]}` chat lines. Target: x86-64 Linux,
+  GNU as, AT&T syntax. Every assistant turn is assembly that provably builds
+  and reproduces its expected output on a real machine.
+- `train/specs/*.json` — the raw micro-program specs (C or hand-written
+  syscall assembly) if you want to re-derive, extend, or re-target the
+  corpus: run `python3 train/build_corpus.py` on the machine you're
+  targeting and it validates + formats everything for *that* machine.
+- `train/corpus_report.txt` — what survived validation and what got dropped.
 
 ## Is this a good idea?
 

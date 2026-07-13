@@ -1,0 +1,19 @@
+kept 429 examples (408 train / 21 val)
+  asm-compute: 15
+  asm-syscalls: 14
+  c-algo: 30
+  c-arrays: 30
+  c-art: 30
+  c-bits: 30
+  c-check: 30
+  c-flow: 30
+  c-format: 30
+  c-hard1: 20
+  c-hard2: 20
+  c-math: 30
+  c-recur: 30
+  c-stdin: 30
+  c-strings: 30
+  c-tools: 30
+dropped 1:
+     1  asm output mismatch  (e.g. asm-syscalls/asm-syscalls-15)
