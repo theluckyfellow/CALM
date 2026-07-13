@@ -6,10 +6,9 @@
 <p align="center"><em>one step from machine code</em></p>
 <p align="center">A deeply unserious tool chain that produces completely real machine code.</p>
 
-**CALM** is the **CALM Assembly Language Model** tool chain. (Yes, the
-acronym is recursive. It felt right. Yes, the logo is a banana peel.)
+**CALM** is the **CALM Assembly Language Model** tool chain. (Yes, the logo is a banana peel.)
 
-English in, machine code out. You describe a program — pseudo code, a
+Language in, machine code out. You describe a program — pseudo code, a
 sentence, whatever — and a local LLM "compiles" it straight to assembly for
 *your* CPU. CALM assembles and links it, and if the build breaks, it feeds
 the real assembler errors back to the model until the binary links. No C in
