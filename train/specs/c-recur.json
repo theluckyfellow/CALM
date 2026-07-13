@@ -1,0 +1,185 @@
+{
+  "batch": "c-recur",
+  "items": [
+    {
+      "id": "c-recur-01",
+      "description": "factorial of 6, recursively, just gimme the number",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nlong factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void) {\n    printf(\"%ld\\n\", factorial(6));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-02",
+      "description": "recursively sum 1 through 10, print the total",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint sumTo(int n) {\n    if (n == 0) return 0;\n    return n + sumTo(n - 1);\n}\n\nint main(void) {\n    printf(\"%d\\n\", sumTo(10));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-03",
+      "description": "10th fibonacci number (start counting at 0), recursive, just the value",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint fib(int n) {\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    printf(\"%d\\n\", fib(10));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-04",
+      "description": "2 to the power 10 via recursion, print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nlong power(int base, int exp) {\n    if (exp == 0) return 1;\n    return base * power(base, exp - 1);\n}\n\nint main(void) {\n    printf(\"%ld\\n\", power(2, 10));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-05",
+      "description": "digit sum of 12345, done recursively",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint digitSum(int n) {\n    if (n < 10) return n;\n    return n % 10 + digitSum(n / 10);\n}\n\nint main(void) {\n    printf(\"%d\\n\", digitSum(12345));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-06",
+      "description": "reverse the word hello recursively, print it backwards",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nvoid reverseStr(const char *s, int len) {\n    if (len == 0) return;\n    reverseStr(s + 1, len - 1);\n    putchar(s[0]);\n}\n\nint main(void) {\n    const char *word = \"hello\";\n    reverseStr(word, (int)strlen(word));\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-07",
+      "description": "gcd of 48 and 18, euclid's algorithm, recursively",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main(void) {\n    printf(\"%d\\n\", gcd(48, 18));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-08",
+      "description": "how many digits are in 384712? work it out recursively, print the count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint countDigits(int n) {\n    if (n < 10) return 1;\n    return 1 + countDigits(n / 10);\n}\n\nint main(void) {\n    printf(\"%d\\n\", countDigits(384712));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-09",
+      "description": "take 13\nbuild its binary form recursively\nprint it",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid printBinary(int n) {\n    if (n > 1) printBinary(n / 2);\n    putchar((n % 2) ? '1' : '0');\n}\n\nint main(void) {\n    printBinary(13);\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-10",
+      "description": "ackermann(2,3), recursively, just print the number",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint ackermann(int m, int n) {\n    if (m == 0) return n + 1;\n    if (n == 0) return ackermann(m - 1, 1);\n    return ackermann(m - 1, ackermann(m, n - 1));\n}\n\nint main(void) {\n    printf(\"%d\\n\", ackermann(2, 3));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-11",
+      "description": "hanoi, 3 disks\npegs A -> C via B\nprint every move",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid hanoi(int n, char from, char to, char via) {\n    if (n == 0) return;\n    hanoi(n - 1, from, via, to);\n    printf(\"Move disk %d from %c to %c\\n\", n, from, to);\n    hanoi(n - 1, via, to, from);\n}\n\nint main(void) {\n    hanoi(3, 'A', 'C', 'B');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-12",
+      "description": "towers of hanoi with 4 disks, pegs A to C via B, print each move",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid hanoi(int n, char from, char to, char via) {\n    if (n == 0) return;\n    hanoi(n - 1, from, via, to);\n    printf(\"Move disk %d from %c to %c\\n\", n, from, to);\n    hanoi(n - 1, via, to, from);\n}\n\nint main(void) {\n    hanoi(4, 'A', 'C', 'B');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-13",
+      "description": "every permutation of 1 2 3, smallest to largest, one per line",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint used[3];\nint perm[3];\nint items[3] = {1, 2, 3};\n\nvoid permute(int k) {\n    if (k == 3) {\n        printf(\"%d%d%d\\n\", perm[0], perm[1], perm[2]);\n        return;\n    }\n    for (int i = 0; i < 3; i++) {\n        if (!used[i]) {\n            used[i] = 1;\n            perm[k] = items[i];\n            permute(k + 1);\n            used[i] = 0;\n        }\n    }\n}\n\nint main(void) {\n    permute(0);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-14",
+      "description": "all the ways to arrange the letters A B C, alphabetical order, one per line",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint used[3];\nchar perm[3];\nchar letters[3] = {'A', 'B', 'C'};\n\nvoid permute(int k) {\n    if (k == 3) {\n        printf(\"%c%c%c\\n\", perm[0], perm[1], perm[2]);\n        return;\n    }\n    for (int i = 0; i < 3; i++) {\n        if (!used[i]) {\n            used[i] = 1;\n            perm[k] = letters[i];\n            permute(k + 1);\n            used[i] = 0;\n        }\n    }\n}\n\nint main(void) {\n    permute(0);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-15",
+      "description": "every pair you can pick from 1,2,3,4 (order doesn't matter), smallest-first listing",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint items[4] = {1, 2, 3, 4};\nint comb[2];\n\nvoid combine(int start, int idx) {\n    if (idx == 2) {\n        printf(\"%d%d\\n\", comb[0], comb[1]);\n        return;\n    }\n    for (int i = start; i < 4; i++) {\n        comb[idx] = items[i];\n        combine(i + 1, idx + 1);\n    }\n}\n\nint main(void) {\n    combine(0, 0);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-16",
+      "description": "letters A B C D E\npick every group of 3\nlexicographic order, one per line",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nchar letters[5] = {'A', 'B', 'C', 'D', 'E'};\nchar comb[3];\n\nvoid combine(int start, int idx) {\n    if (idx == 3) {\n        printf(\"%c%c%c\\n\", comb[0], comb[1], comb[2]);\n        return;\n    }\n    for (int i = start; i < 5; i++) {\n        comb[idx] = letters[i];\n        combine(i + 1, idx + 1);\n    }\n}\n\nint main(void) {\n    combine(0, 0);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-17",
+      "description": "recursive fibonacci of 7 -- print the value and how many recursive calls it took",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint calls = 0;\n\nint fib(int n) {\n    calls++;\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    int result = fib(7);\n    printf(\"fib(7) = %d, calls = %d\\n\", result, calls);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-18",
+      "description": "euclid's gcd of 252 and 105 recursively, plus a tally of how many calls happened",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint calls = 0;\n\nint gcd(int a, int b) {\n    calls++;\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main(void) {\n    int result = gcd(252, 105);\n    printf(\"gcd = %d, calls = %d\\n\", result, calls);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-19",
+      "description": "3 to the 5th power the recursive way, and count how many recursive calls happen",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint calls = 0;\n\nlong power(int base, int exp) {\n    calls++;\n    if (exp == 0) return 1;\n    return base * power(base, exp - 1);\n}\n\nint main(void) {\n    long result = power(3, 5);\n    printf(\"power = %ld, calls = %d\\n\", result, calls);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-20",
+      "description": "flip the digits of 48213 into a new number, recursively",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint reverseDigits(int n, int acc) {\n    if (n == 0) return acc;\n    return reverseDigits(n / 10, acc * 10 + n % 10);\n}\n\nint main(void) {\n    printf(\"%d\\n\", reverseDigits(48213, 0));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-21",
+      "description": "start with 9875\nkeep summing its digits\nstop when only one digit is left\nrecursive, print the final digit",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint digitalRoot(int n) {\n    if (n < 10) return n;\n    int sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    return digitalRoot(sum);\n}\n\nint main(void) {\n    printf(\"%d\\n\", digitalRoot(9875));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-22",
+      "description": "every subset of {1,2,3} including the empty one, with its sum -- exclude-then-include order",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint items[3] = {1, 2, 3};\nint chosen[3];\n\nvoid subsets(int idx, int count) {\n    if (idx == 3) {\n        int sum = 0;\n        printf(\"{\");\n        for (int i = 0; i < count; i++) {\n            printf(\"%d\", chosen[i]);\n            if (i < count - 1) printf(\",\");\n            sum += chosen[i];\n        }\n        printf(\"} sum=%d\\n\", sum);\n        return;\n    }\n    subsets(idx + 1, count);\n    chosen[count] = items[idx];\n    subsets(idx + 1, count + 1);\n}\n\nint main(void) {\n    subsets(0, 0);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-23",
+      "description": "ackermann(3,2), recursively, just print it",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint ackermann(int m, int n) {\n    if (m == 0) return n + 1;\n    if (n == 0) return ackermann(m - 1, 1);\n    return ackermann(m - 1, ackermann(m, n - 1));\n}\n\nint main(void) {\n    printf(\"%d\\n\", ackermann(3, 2));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-24",
+      "description": "6 choose 2, computed by the recursive pascal's-triangle rule, print the number",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint choose(int n, int k) {\n    if (k == 0 || k == n) return 1;\n    return choose(n - 1, k - 1) + choose(n - 1, k);\n}\n\nint main(void) {\n    printf(\"%d\\n\", choose(6, 2));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-25",
+      "description": "4x4 grid of . and #\ntop-left cell is a dot\nflood-fill that dot region with *\nprint the grid after",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nchar grid[4][4] = {\n    {'.', '.', '#', '.'},\n    {'.', '.', '#', '.'},\n    {'#', '#', '#', '.'},\n    {'.', '.', '.', '.'}\n};\n\nvoid fill(int r, int c, char target, char rep) {\n    if (r < 0 || r >= 4 || c < 0 || c >= 4) return;\n    if (grid[r][c] != target) return;\n    grid[r][c] = rep;\n    fill(r + 1, c, target, rep);\n    fill(r - 1, c, target, rep);\n    fill(r, c + 1, target, rep);\n    fill(r, c - 1, target, rep);\n}\n\nint main(void) {\n    fill(0, 0, '.', '*');\n    for (int r = 0; r < 4; r++) {\n        for (int c = 0; c < 4; c++) putchar(grid[r][c]);\n        putchar('\\n');\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-26",
+      "description": "towers of hanoi, 5 disks, pegs A B C, start on A end on C\nnumber every move\nafter it's done show the final peg contents and total move count next to the 2^n-1 formula",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint moveCount = 0;\nchar stacks[3][8];\nint heights[3] = {5, 0, 0};\n\nint pegIndex(char peg) {\n    if (peg == 'A') return 0;\n    if (peg == 'B') return 1;\n    return 2;\n}\n\nvoid doMove(char from, char to) {\n    int f = pegIndex(from);\n    int t = pegIndex(to);\n    char disk = stacks[f][heights[f] - 1];\n    heights[f]--;\n    stacks[t][heights[t]] = disk;\n    heights[t]++;\n}\n\nvoid hanoi(int n, char from, char to, char via) {\n    if (n == 0) return;\n    hanoi(n - 1, from, via, to);\n    moveCount++;\n    doMove(from, to);\n    printf(\"Move %d: disk %d from %c to %c\\n\", moveCount, n, from, to);\n    hanoi(n - 1, via, to, from);\n}\n\nlong expectedMoves(int n) {\n    if (n == 0) return 0;\n    return 2 * expectedMoves(n - 1) + 1;\n}\n\nvoid printPeg(int idx, char name) {\n    printf(\"Peg %c:\", name);\n    for (int i = 0; i < heights[idx]; i++) printf(\" %d\", stacks[idx][i]);\n    printf(\"\\n\");\n}\n\nint main(void) {\n    for (int i = 0; i < 5; i++) stacks[0][i] = (char)(5 - i);\n    hanoi(5, 'A', 'C', 'B');\n    printf(\"Total moves: %d\\n\", moveCount);\n    printf(\"Expected moves: %ld\\n\", expectedMoves(5));\n    printPeg(0, 'A');\n    printPeg(1, 'B');\n    printPeg(2, 'C');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-27",
+      "description": "list every ordering of 1 2 3 4 in lexicographic order, number each one, then tally the total and check it against 4 factorial",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint used[4];\nint perm[4];\nint items[4] = {1, 2, 3, 4};\nint total = 0;\n\nvoid printPerm(void) {\n    total++;\n    printf(\"%d: \", total);\n    for (int i = 0; i < 4; i++) {\n        printf(\"%d\", perm[i]);\n        if (i < 3) printf(\" \");\n    }\n    printf(\"\\n\");\n}\n\nvoid permute(int k) {\n    if (k == 4) {\n        printPerm();\n        return;\n    }\n    for (int i = 0; i < 4; i++) {\n        if (!used[i]) {\n            used[i] = 1;\n            perm[k] = items[i];\n            permute(k + 1);\n            used[i] = 0;\n        }\n    }\n}\n\nint factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void) {\n    permute(0);\n    int expected = factorial(4);\n    printf(\"Total permutations: %d\\n\", total);\n    printf(\"Expected (4!): %d\\n\", expected);\n    if (total == expected) {\n        printf(\"Counts match.\\n\");\n    } else {\n        printf(\"Counts differ.\\n\");\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-28",
+      "description": "every subset of {1,2,3,4,5} including empty, exclude-then-include order, print each with its sum, flag the ones adding up to 10, and total how many subsets exist and how many hit the target, cross-check the subset count against 2^5",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint items[5] = {1, 2, 3, 4, 5};\nint chosen[5];\nint target = 10;\nint matches = 0;\nint subsetCount = 0;\n\nvoid subsets(int idx, int count) {\n    if (idx == 5) {\n        int sum = 0;\n        subsetCount++;\n        printf(\"{\");\n        for (int i = 0; i < count; i++) {\n            printf(\"%d\", chosen[i]);\n            if (i < count - 1) printf(\",\");\n            sum += chosen[i];\n        }\n        printf(\"} sum=%d\", sum);\n        if (sum == target) {\n            printf(\" <-- matches target %d\", target);\n            matches++;\n        }\n        printf(\"\\n\");\n        return;\n    }\n    subsets(idx + 1, count);\n    chosen[count] = items[idx];\n    subsets(idx + 1, count + 1);\n}\n\nlong powerOfTwo(int exp) {\n    if (exp == 0) return 1;\n    return 2 * powerOfTwo(exp - 1);\n}\n\nint sumAll(int idx) {\n    if (idx == 5) return 0;\n    return items[idx] + sumAll(idx + 1);\n}\n\nint main(void) {\n    subsets(0, 0);\n    printf(\"Subsets totaling %d: %d\\n\", target, matches);\n    printf(\"Total subsets generated: %d\\n\", subsetCount);\n    printf(\"Expected subsets (2^5): %ld\\n\", powerOfTwo(5));\n    printf(\"Sum of all items: %d\\n\", sumAll(0));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-29",
+      "description": "5x5 grid of . and #\nprint it\nflood-fill the dot region starting top-left with *\nprint it again after, plus how many cells got filled and how many dot cells existed to begin with",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nchar grid[5][5] = {\n    {'.', '.', '.', '#', '.'},\n    {'.', '#', '.', '#', '.'},\n    {'.', '#', '.', '.', '.'},\n    {'.', '#', '#', '#', '.'},\n    {'.', '.', '.', '.', '.'}\n};\n\nint filledCells = 0;\n\nvoid fill(int r, int c, char target, char rep) {\n    if (r < 0 || r >= 5 || c < 0 || c >= 5) return;\n    if (grid[r][c] != target) return;\n    grid[r][c] = rep;\n    filledCells++;\n    fill(r + 1, c, target, rep);\n    fill(r - 1, c, target, rep);\n    fill(r, c + 1, target, rep);\n    fill(r, c - 1, target, rep);\n}\n\nint countTarget(int r, int c, char target) {\n    if (r == 5) return 0;\n    if (c == 5) return countTarget(r + 1, 0, target);\n    int here = (grid[r][c] == target) ? 1 : 0;\n    return here + countTarget(r, c + 1, target);\n}\n\nvoid printGrid(void) {\n    for (int r = 0; r < 5; r++) {\n        for (int c = 0; c < 5; c++) putchar(grid[r][c]);\n        putchar('\\n');\n    }\n}\n\nint main(void) {\n    printf(\"Before:\\n\");\n    printGrid();\n    int dotsBefore = countTarget(0, 0, '.');\n    fill(0, 0, '.', '*');\n    printf(\"After:\\n\");\n    printGrid();\n    printf(\"Cells filled: %d\\n\", filledCells);\n    printf(\"Total dot cells before fill: %d\\n\", dotsBefore);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-recur-30",
+      "description": "every group of 3 you can pick from 1-6, lowest-first order, numbered, then verify the count against 6 choose 3",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint items[6] = {1, 2, 3, 4, 5, 6};\nint comb[3];\nint total = 0;\n\nvoid printCombo(void) {\n    total++;\n    printf(\"%2d: \", total);\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\", comb[i]);\n        if (i < 2) printf(\" \");\n    }\n    printf(\"\\n\");\n}\n\nvoid combine(int start, int idx) {\n    if (idx == 3) {\n        printCombo();\n        return;\n    }\n    for (int i = start; i < 6; i++) {\n        comb[idx] = items[i];\n        combine(i + 1, idx + 1);\n    }\n}\n\nint choose(int n, int k) {\n    if (k == 0 || k == n) return 1;\n    return choose(n - 1, k - 1) + choose(n - 1, k);\n}\n\nint main(void) {\n    combine(0, 0);\n    int expected = choose(6, 3);\n    printf(\"Total combinations: %d\\n\", total);\n    printf(\"Expected C(6,3): %d\\n\", expected);\n    if (total == expected) {\n        printf(\"Counts match.\\n\");\n    } else {\n        printf(\"Counts differ.\\n\");\n    }\n    return 0;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""CALM — the CALM Assembly Language Model tool chain.
+
+    calm "print the first 20 fibonacci numbers" -o fib
+
+Detects the host machine, finds a running model server (Ollama, llama.cpp,
+LM Studio, vLLM — or any OpenAI-compatible endpoint), asks the model to
+compile the request into assembly, assembles + links it, and feeds build
+errors back to the model until the binary links or attempts run out. The
+generated assembly is kept next to the binary.
+"""
+
+import argparse
+import os
+import signal
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from assembler import Assembler
+from compiler import DEFAULT_MAX_TOKENS, Compiler, resolve_host
+from machine import Machine
+
+DEFAULT_ATTEMPTS = 4  # 1 translation + 3 repair rounds
+DEFAULT_OUTPUT = "program"
+RUN_TIMEOUT_SECONDS = 60  # --run: longer than this counts as a hang and feeds the repair loop
+
+BANNER = r"""
+                   o
+                 .---.
+                (_____)   <- banana peel (trust us)
+   ================================================
+    C A L M      one step from machine code
+"""
+
+
+def main():
+    arguments = parse_arguments()
+    request = read_request(arguments)
+    api_key = os.environ.get("CALM_API_KEY") or os.environ.get("OPENAI_API_KEY")
+
+    machine = Machine()
+    problems = machine.check()
+    if problems:
+        for problem in problems:
+            print(f"calm: {problem}", file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        backend_name, base_url, model = resolve_host(arguments.url, arguments.model, api_key)
+    except RuntimeError as error:
+        print(f"calm: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"calm: target  {machine.describe()}")
+    print(f"calm: model   {model} via {backend_name} at {base_url}")
+
+    compiler = Compiler(
+        base_url, model, machine,
+        api_key=api_key, on_token=echo_token, on_thought=echo_thought,
+        max_tokens=arguments.max_tokens, think=not arguments.no_think,
+    )
+    assembler = Assembler(machine)
+    binary_path = Path(arguments.output)
+    asm_path = Path(f"{arguments.output}.s")
+
+    print("calm: compiling ...\n")
+    try:
+        source = compiler.translate(request)
+        for attempt in range(1, arguments.attempts + 1):
+            if compiler.stopped:
+                what = "hit the output limit" if compiler.stopped == "length" else "got stuck repeating itself"
+                print(f"\n\ncalm: reply {what} (attempt {attempt}/{arguments.attempts})")
+                if attempt == arguments.attempts:
+                    break
+                print("calm: asking for a shorter program ...\n")
+                source = compiler.shrink(compiler.stopped)
+                continue
+            if source:
+                asm_path.write_text(source + "\n")
+                ok, errors = assembler.assemble(asm_path, binary_path)
+                if ok:
+                    print(f"\n\ncalm: built ./{binary_path} (assembly kept at {asm_path})", flush=True)
+                    if not arguments.run:
+                        return
+                    errors = run_built_program(binary_path)  # exits calm when the program ran cleanly
+                else:
+                    errors = f"assembler/linker errors:\n{errors}"
+            else:
+                errors = "the reply contained no assembler source"
+            print(f"\n\ncalm: attempt {attempt}/{arguments.attempts} failed:")
+            print(errors)
+            if attempt == arguments.attempts:
+                break
+            print("\ncalm: asking the model to repair ...\n")
+            source = compiler.repair(errors)
+    except OSError as error:
+        print(f"\ncalm: cannot reach the model at {base_url} ({error})", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"\ncalm: gave up after {arguments.attempts} attempts; last source kept at {asm_path}", file=sys.stderr)
+    sys.exit(1)
+
+
+def parse_arguments():
+    parser = argparse.ArgumentParser(
+        prog="calm",
+        description="Compile pseudo code or a program description to a native binary via a local LLM.",
+        epilog=BANNER,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("request", nargs="*", help="pseudo code or description of the program")
+    parser.add_argument("-f", "--file", help="read the pseudo code from a file instead")
+    parser.add_argument("-o", "--output", default=DEFAULT_OUTPUT, help=f"output binary path (default: {DEFAULT_OUTPUT})")
+    parser.add_argument("--attempts", type=int, default=DEFAULT_ATTEMPTS, help=f"max build attempts including repairs (default: {DEFAULT_ATTEMPTS})")
+    parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS, help=f"output budget per generation (default: {DEFAULT_MAX_TOKENS}; lower it on slow hardware)")
+    parser.add_argument("--url", default=os.environ.get("CALM_URL"), help="OpenAI-compatible base URL (default: $CALM_URL, else auto-detect local servers)")
+    parser.add_argument("--model", default=os.environ.get("CALM_MODEL"), help="model name (default: $CALM_MODEL, else first model the server lists)")
+    parser.add_argument("--no-think", action="store_true", help="skip the model's planning phase (shown dimmed by default); faster, sometimes dumber")
+    parser.add_argument("--run", action="store_true", help="run the binary after a successful build")
+    return parser.parse_args()
+
+
+def read_request(arguments):
+    if arguments.file:
+        return Path(arguments.file).read_text().strip()
+    if arguments.request:
+        return " ".join(arguments.request).strip()
+    if not sys.stdin.isatty():
+        return sys.stdin.read().strip()
+    print("calm: give me pseudo code — as arguments, via -f FILE, or on stdin", file=sys.stderr)
+    sys.exit(2)
+
+
+def echo_token(token):
+    sys.stdout.write(token)
+    sys.stdout.flush()
+
+
+def echo_thought(token):
+    """Model deliberation, dimmed; only worth showing on a live terminal."""
+    if sys.stdout.isatty():
+        sys.stdout.write(f"\033[2m{token}\033[0m")
+        sys.stdout.flush()
+
+
+def run_built_program(binary_path):
+    """Run the binary; exit calm on a normal exit, or return repair-worthy failure text.
+
+    Only signal deaths and hangs count as failures — a nonzero exit code can be
+    the program's intended behavior ("exit with code 7")."""
+    print(f"calm: running ./{binary_path}\n", flush=True)
+    try:
+        completed = subprocess.run([str(binary_path.resolve())], timeout=RUN_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        return (f"the program assembled and linked, but was still running after "
+                f"{RUN_TIMEOUT_SECONDS} seconds — likely an infinite loop")
+    if completed.returncode < 0:
+        number = -completed.returncode
+        name = signal.Signals(number).name
+        return f"the program assembled and linked, but crashed at runtime with signal {number} ({name})"
+    sys.exit(completed.returncode)
+
+
+if __name__ == "__main__":
+    main()

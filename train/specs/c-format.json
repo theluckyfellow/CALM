@@ -1,0 +1,185 @@
+{
+  "batch": "c-format",
+  "items": [
+    {
+      "id": "c-format-01",
+      "description": "Print the 7 times table from 7 x 1 up to 7 x 12, one line each like '7 x 4 = 28'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 12; i++) {\n        printf(\"7 x %d = %d\\n\", i, 7 * i);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-02",
+      "description": "List powers of two from 2^0 through 2^15, one per line, format '2^N = value' with the value right-aligned in a 6-character field.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    long value = 1;\n    for (int i = 0; i <= 15; i++) {\n        printf(\"2^%-2d = %6ld\\n\", i, value);\n        value *= 2;\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-03",
+      "description": "Take the number 255 and show it in hex, octal, and binary, one labeled line each: 'Hex: ..', 'Octal: ..', 'Binary: ..' (binary as 8 bits).",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary(unsigned int n, int bits) {\n    for (int i = bits - 1; i >= 0; i--) {\n        putchar((n & (1u << i)) ? '1' : '0');\n    }\n    putchar('\\n');\n}\n\nint main(void) {\n    unsigned int n = 255;\n    printf(\"Hex: %X\\n\", n);\n    printf(\"Octal: %o\\n\", n);\n    printf(\"Binary: \");\n    print_binary(n, 8);\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-04",
+      "description": "Table with columns Dec, Hex, Oct, Bin for n = 1 to 16, left-aligned in 4-wide fields (Bin as 8 bits), header row on top.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary(unsigned int n, int bits) {\n    for (int i = bits - 1; i >= 0; i--) {\n        putchar((n & (1u << i)) ? '1' : '0');\n    }\n}\n\nint main(void) {\n    printf(\"%-4s %-4s %-4s %-8s\\n\", \"Dec\", \"Hex\", \"Oct\", \"Bin\");\n    for (unsigned int n = 1; n <= 16; n++) {\n        printf(\"%-4u %-4X %-4o \", n, n, n);\n        print_binary(n, 8);\n        putchar('\\n');\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-05",
+      "description": "ASCII cheat sheet for uppercase A-Z: char, decimal code, hex code, three left-aligned 6-wide columns with a header row.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%-6s %-6s %-6s\\n\", \"Char\", \"Dec\", \"Hex\");\n    for (char c = 'A'; c <= 'Z'; c++) {\n        printf(\"%-6c %-6d %-6X\\n\", c, c, c);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-06",
+      "description": "Same idea but lowercase a-z, right-aligned 5-wide columns showing char, decimal, and octal, header on top.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%5s %5s %5s\\n\", \"Char\", \"Dec\", \"Oct\");\n    for (char c = 'a'; c <= 'z'; c++) {\n        printf(\"%5c %5d %5o\\n\", c, c, c);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-07",
+      "description": "Quick reference for the digit characters 0-9: char, decimal, hex, octal, and 8-bit binary, all lined up with a header row.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary(unsigned int n, int bits) {\n    for (int i = bits - 1; i >= 0; i--) {\n        putchar((n & (1u << i)) ? '1' : '0');\n    }\n}\n\nint main(void) {\n    printf(\"%-6s %-5s %-5s %-5s %s\\n\", \"Char\", \"Dec\", \"Hex\", \"Oct\", \"Bin\");\n    for (char c = '0'; c <= '9'; c++) {\n        printf(\"%-6c %-5d %-5X %-5o \", c, c, c);\n        print_binary((unsigned int)c, 8);\n        putchar('\\n');\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-08",
+      "description": "Right-aligned number pyramid, 10 rows: row i prints 1 through i, each number padded to width 3, no header.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    for (int row = 1; row <= 10; row++) {\n        for (int n = 1; n <= row; n++) {\n            printf(\"%3d\", n);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-09",
+      "description": "Draw a centered asterisk pyramid, 10 rows tall: row i has 2i-1 stars centered with leading spaces so it forms a triangle.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    int rows = 10;\n    for (int i = 1; i <= rows; i++) {\n        printf(\"%*s\", rows - i, \"\");\n        for (int j = 0; j < 2 * i - 1; j++) {\n            putchar('*');\n        }\n        putchar('\\n');\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-10",
+      "description": "Print a little receipt:\nCoffee 3.50\nBagel 2.25\nJuice 4.00\nthen a Total line. Name left-padded to 10 chars, price right-aligned with a dollar sign in a 6-wide field.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    const char *names[] = {\"Coffee\", \"Bagel\", \"Juice\"};\n    double prices[] = {3.50, 2.25, 4.00};\n    double total = 0.0;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%-10s $%6.2f\\n\", names[i], prices[i]);\n        total += prices[i];\n    }\n    printf(\"%-10s $%6.2f\\n\", \"Total\", total);\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-11",
+      "description": "Track a running balance starting at 500.00 through these transactions in order: Rent -450.00, Paycheck +1200.00, Groceries -85.50, Utilities -120.25, Refund +40.00. Header row Description/Amount/Balance, a Start row, then one row per transaction showing its signed amount and the balance after it's applied.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    const char *desc[] = {\"Rent\", \"Paycheck\", \"Groceries\", \"Utilities\", \"Refund\"};\n    double amt[] = {-450.00, 1200.00, -85.50, -120.25, 40.00};\n    double balance = 500.00;\n    printf(\"%-12s %10s %10s\\n\", \"Description\", \"Amount\", \"Balance\");\n    printf(\"%-12s %10s %10.2f\\n\", \"Start\", \"\", balance);\n    for (int i = 0; i < 5; i++) {\n        balance += amt[i];\n        printf(\"%-12s %+10.2f %10.2f\\n\", desc[i], amt[i], balance);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-12",
+      "description": "9 times table, 9x1 through 9x10, one line each formatted like '9 x  4 =  36' (multiplier padded to width 2, product padded to width 3).",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 10; i++) {\n        printf(\"9 x %2d = %3d\\n\", i, 9 * i);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-13",
+      "description": "For n = 1 to 15, print 'N squared =' followed by n squared, right-aligned in a 4-character field.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    for (int n = 1; n <= 15; n++) {\n        printf(\"%2d squared = %4d\\n\", n, n * n);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-14",
+      "description": "Fixed quarterly percentages: Quarter 1 = 25.00%, Quarter 2 = 50.00%, Quarter 3 = 75.00%, Quarter 4 = 100.00% - one labeled line each with two decimal places.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    double pct[] = {25.0, 50.0, 75.0, 100.0};\n    for (int i = 0; i < 4; i++) {\n        printf(\"Quarter %d: %6.2f%%\\n\", i + 1, pct[i]);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-15",
+      "description": "Two-column table, header Dec/Hex, for the numbers 0 through 15, everything right-aligned in 4-wide fields.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%4s %4s\\n\", \"Dec\", \"Hex\");\n    for (int n = 0; n <= 15; n++) {\n        printf(\"%4d %4X\\n\", n, n);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-16",
+      "description": "Two-column table, header Dec/Oct, for the numbers 0 through 20, everything right-aligned in 5-wide fields.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%5s %5s\\n\", \"Dec\", \"Oct\");\n    for (int n = 0; n <= 20; n++) {\n        printf(\"%5d %5o\\n\", n, n);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-17",
+      "description": "Print the numbers 10 down to 1, one per line, right-aligned in a 3-character field, nothing else.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    for (int n = 10; n >= 1; n--) {\n        printf(\"%3d\\n\", n);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-18",
+      "description": "Temperature table: for Celsius 0, 10, 20, 30, 40 show the Fahrenheit equivalent (F = C*9/5+32) with one decimal place. Header C/F, right aligned, C in a 6-wide field and F in an 8-wide field.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    int celsius[] = {0, 10, 20, 30, 40};\n    printf(\"%6s %8s\\n\", \"C\", \"F\");\n    for (int i = 0; i < 5; i++) {\n        double f = celsius[i] * 9.0 / 5.0 + 32.0;\n        printf(\"%6d %8.1f\\n\", celsius[i], f);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-19",
+      "description": "Binary reference: for n = 0 to 31 print the decimal value right-aligned in 3 characters, two spaces, then its 5-bit binary form, one row per line.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary(unsigned int n, int bits) {\n    for (int i = bits - 1; i >= 0; i--) {\n        putchar((n & (1u << i)) ? '1' : '0');\n    }\n}\n\nint main(void) {\n    for (unsigned int n = 0; n <= 31; n++) {\n        printf(\"%3u  \", n);\n        print_binary(n, 5);\n        putchar('\\n');\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-20",
+      "description": "Three columns - n, n squared, n cubed - for n = 1 through 10, header row on top, everything right-aligned in fields of width 4, 6, and 6.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%4s %6s %6s\\n\", \"n\", \"n^2\", \"n^3\");\n    for (int n = 1; n <= 10; n++) {\n        printf(\"%4d %6d %6d\\n\", n, n * n, n * n * n);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-21",
+      "description": "Roster table for Alice 92, Bob 85, Carol 78, Dave 90, Eve 88. Header Name/Score, name left-padded to 10 characters, score right-aligned in a 5-wide field.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    const char *names[] = {\"Alice\", \"Bob\", \"Carol\", \"Dave\", \"Eve\"};\n    int scores[] = {92, 85, 78, 90, 88};\n    printf(\"%-10s %5s\\n\", \"Name\", \"Score\");\n    for (int i = 0; i < 5; i++) {\n        printf(\"%-10s %5d\\n\", names[i], scores[i]);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-22",
+      "description": "Punctuation cheat sheet for ASCII codes 33 through 47: char, decimal, hex - left-aligned columns 6/5/5 wide with a header row.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%-6s %-5s %-5s\\n\", \"Char\", \"Dec\", \"Hex\");\n    for (int code = 33; code <= 47; code++) {\n        printf(\"%-6c %-5d %-5X\\n\", code, code, code);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-23",
+      "description": "Right-aligned digit triangle: row i (i = 1 to 9) is the digit i repeated i times, e.g. row 3 is '333', each row right-justified in a 9-character field.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    char buffer[10];\n    for (int i = 1; i <= 9; i++) {\n        for (int j = 0; j < i; j++) {\n            buffer[j] = (char)('0' + i);\n        }\n        buffer[i] = '\\0';\n        printf(\"%9s\\n\", buffer);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-24",
+      "description": "Grading table for scores out of 200: 150, 180, 120, 200, 165. Header Score/Pct, print each score and its percentage (one decimal place, with a percent sign) right-aligned in 8-wide fields.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    int scores[] = {150, 180, 120, 200, 165};\n    printf(\"%8s %8s\\n\", \"Score\", \"Pct\");\n    for (int i = 0; i < 5; i++) {\n        double pct = scores[i] * 100.0 / 200.0;\n        printf(\"%8d %7.1f%%\\n\", scores[i], pct);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-25",
+      "description": "Price list, one per line, dollar sign then the amount right-aligned to two decimals in a 9-wide field: 19.99, 5.50, 100.00, 0.75, 12.34.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    double prices[] = {19.99, 5.50, 100.00, 0.75, 12.34};\n    for (int i = 0; i < 5; i++) {\n        printf(\"$%9.2f\\n\", prices[i]);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-26",
+      "description": "Full multiplication grid for 1 through 12 by 1 through 12: header row of column numbers, a divider line, then one row per number 1-12 showing all 12 products plus that row's sum, then a divider and a final row with each column's total and the grand total. Everything right-aligned in 4-5 character fields.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    int n = 12;\n    int col_totals[13] = {0};\n    int grand_total = 0;\n\n    printf(\"     |\");\n    for (int col = 1; col <= n; col++) {\n        printf(\"%5d\", col);\n    }\n    printf(\"%6s\\n\", \"Sum\");\n\n    printf(\"-----+\");\n    for (int col = 0; col < n + 1; col++) {\n        printf(\"-----\");\n    }\n    printf(\"\\n\");\n\n    for (int row = 1; row <= n; row++) {\n        int row_total = 0;\n        printf(\"%4d |\", row);\n        for (int col = 1; col <= n; col++) {\n            int product = row * col;\n            printf(\"%5d\", product);\n            row_total += product;\n            col_totals[col] += product;\n        }\n        printf(\"%6d\\n\", row_total);\n        grand_total += row_total;\n    }\n\n    printf(\"-----+\");\n    for (int col = 0; col < n + 1; col++) {\n        printf(\"-----\");\n    }\n    printf(\"\\n\");\n\n    printf(\"%4s |\", \"Sum\");\n    for (int col = 1; col <= n; col++) {\n        printf(\"%5d\", col_totals[col]);\n    }\n    printf(\"%6d\\n\", grand_total);\n\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-27",
+      "description": "Inventory report for these items (name, qty, unit price): Widgets 12 4.50, Gadgets 5 19.99, Bolts 100 0.15, Nuts 100 0.10, Wrenches 3 12.75, Hammers 2 22.00, Screws 250 0.05, Tape 8 3.25, Gloves 6 7.80, Paint 4 15.60.\nColumns: item, qty, unit price, extended price (qty times price), and each item's percent of the subtotal. Then a divider, subtotal, 8% tax, and total.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    const char *names[] = {\n        \"Widgets\", \"Gadgets\", \"Bolts\", \"Nuts\", \"Wrenches\",\n        \"Hammers\", \"Screws\", \"Tape\", \"Gloves\", \"Paint\"\n    };\n    int qty[] = {12, 5, 100, 100, 3, 2, 250, 8, 6, 4};\n    double price[] = {4.50, 19.99, 0.15, 0.10, 12.75, 22.00, 0.05, 3.25, 7.80, 15.60};\n    int count = 10;\n    double extended[10];\n    double subtotal = 0.0;\n\n    for (int i = 0; i < count; i++) {\n        extended[i] = qty[i] * price[i];\n        subtotal += extended[i];\n    }\n\n    printf(\"%-10s %6s %10s %12s %8s\\n\", \"Item\", \"Qty\", \"Unit\", \"Extended\", \"Pct\");\n    printf(\"------------------------------------------------------------\\n\");\n\n    for (int i = 0; i < count; i++) {\n        double pct = extended[i] * 100.0 / subtotal;\n        printf(\"%-10s %6d %10.2f %12.2f %7.2f%%\\n\",\n               names[i], qty[i], price[i], extended[i], pct);\n    }\n\n    double tax = subtotal * 0.08;\n    double total = subtotal + tax;\n\n    printf(\"------------------------------------------------------------\\n\");\n    printf(\"%-10s %6s %10s %12.2f\\n\", \"Subtotal\", \"\", \"\", subtotal);\n    printf(\"%-10s %6s %10s %12.2f\\n\", \"Tax (8%)\", \"\", \"\", tax);\n    printf(\"%-10s %6s %10s %12.2f\\n\", \"Total\", \"\", \"\", total);\n\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-28",
+      "description": "Monthly budget breakdown for Rent 1200, Groceries 400, Transport 150, Entertainment 100, Savings 500, Utilities 150. For each, in order: an index number, the category name, the dollar amount, its percentage of the total (one decimal), and a bar of # characters, one # per 2 percentage points rounded to the nearest whole #. Header row, divider, the rows, another divider, a Total row, then a final line 'Largest category: X'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    const char *names[] = {\n        \"Rent\", \"Groceries\", \"Transport\", \"Entertainment\", \"Savings\", \"Utilities\"\n    };\n    double amounts[] = {1200.0, 400.0, 150.0, 100.0, 500.0, 150.0};\n    int count = 6;\n    double total = 0.0;\n    int max_index = 0;\n\n    for (int i = 0; i < count; i++) {\n        total += amounts[i];\n        if (amounts[i] > amounts[max_index]) {\n            max_index = i;\n        }\n    }\n\n    printf(\"%-3s %-14s %10s %7s  %s\\n\", \"#\", \"Category\", \"Amount\", \"Pct\", \"Bar\");\n    printf(\"--------------------------------------------------------------\\n\");\n\n    for (int i = 0; i < count; i++) {\n        double pct = amounts[i] * 100.0 / total;\n        int bar_len = (int)(pct / 2.0 + 0.5);\n        printf(\"%-3d %-14s %10.2f %6.1f%%  \", i + 1, names[i], amounts[i], pct);\n        for (int b = 0; b < bar_len; b++) {\n            putchar('#');\n        }\n        putchar('\\n');\n    }\n\n    printf(\"--------------------------------------------------------------\\n\");\n    printf(\"%-3s %-14s %10.2f %6.1f%%\\n\", \"\", \"Total\", total, 100.0);\n    printf(\"Largest category: %s\\n\", names[max_index]);\n\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-29",
+      "description": "Fibonacci table for indices 0 through 20: index, the Fibonacci number, a running sum of the Fibonacci numbers printed so far (inclusive), and the number's 16-bit binary form. Header row on top with a divider line under it.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary(unsigned long n, int bits) {\n    for (int i = bits - 1; i >= 0; i--) {\n        putchar((n & (1UL << i)) ? '1' : '0');\n    }\n}\n\nint main(void) {\n    unsigned long a = 0;\n    unsigned long b = 1;\n    unsigned long sum = 0;\n\n    printf(\"%-4s %8s %10s  %s\\n\", \"Idx\", \"Fib\", \"RunSum\", \"Binary\");\n    printf(\"--------------------------------------------\\n\");\n\n    for (int i = 0; i <= 20; i++) {\n        sum += a;\n        printf(\"%-4d %8lu %10lu  \", i, a, sum);\n        print_binary(a, 16);\n        putchar('\\n');\n\n        unsigned long next = a + b;\n        a = b;\n        b = next;\n    }\n\n    return 0;\n}"
+    },
+    {
+      "id": "c-format-30",
+      "description": "Powers table: rows for bases 2, 3, 4, 5, 6; columns are that base raised to powers 1 through 8, plus a row total. Header labels each power column ^1 through ^8 and a Sum column, right-aligned in 8 and 12 wide fields.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nlong ipow(long base, int exp) {\n    long result = 1;\n    for (int i = 0; i < exp; i++) {\n        result *= base;\n    }\n    return result;\n}\n\nint main(void) {\n    int bases[] = {2, 3, 4, 5, 6};\n    int base_count = 5;\n    int max_exp = 8;\n\n    printf(\"%-6s\", \"Base\");\n    for (int e = 1; e <= max_exp; e++) {\n        char label[8];\n        snprintf(label, sizeof(label), \"^%d\", e);\n        printf(\" %8s\", label);\n    }\n    printf(\" %12s\\n\", \"Sum\");\n\n    for (int i = 0; i < base_count; i++) {\n        long row_sum = 0;\n        printf(\"%-6d\", bases[i]);\n        for (int e = 1; e <= max_exp; e++) {\n            long value = ipow(bases[i], e);\n            printf(\" %8ld\", value);\n            row_sum += value;\n        }\n        printf(\" %12ld\\n\", row_sum);\n    }\n\n    return 0;\n}"
+    }
+  ]
+}

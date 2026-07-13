@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="320" height="240" role="img" aria-label="A banana peel, lying in wait">
+  <style>
+    .ink { stroke: #282318; }
+    .peel { fill: #E9B821; stroke: #8A6A0E; }
+    .nub { fill: #8A6A0E; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #EFE8D8; }
+      .peel { stroke: #D9AE2E; }
+      .nub { fill: #D9AE2E; }
+    }
+  </style>
+  <!-- floor -->
+  <path class="ink" d="M 22 102 L 138 102" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- stalk -->
+  <rect class="nub" x="76" y="19" width="8" height="16" rx="3.5"/>
+  <!-- peel strips: broad petals from the stalk, feet on the floor, tips flaring out -->
+  <g class="peel" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M 80 34 C 60 36 42 52 36 76 C 34 86 36 96 42 102 C 46 104 52 100 54 90 C 56 72 62 50 80 42 Z"/>
+    <path d="M 80 34 C 100 36 118 52 124 76 C 126 86 124 96 118 102 C 114 104 108 100 106 90 C 104 72 98 50 80 42 Z"/>
+    <path d="M 80 38 C 72 50 68 70 70 90 C 71 100 79 105 85 100 C 89 95 90 86 88 74 C 86 56 84 44 81 39 Z"/>
+  </g>
+</svg>

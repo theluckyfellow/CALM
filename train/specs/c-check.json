@@ -1,0 +1,185 @@
+{
+  "batch": "c-check",
+  "items": [
+    {
+      "id": "c-check-01",
+      "description": "xor together every ascii byte in HELLO and give me the result as a two-digit uppercase hex number",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"HELLO\";\n    unsigned char x = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        x ^= (unsigned char)s[i];\n    }\n    printf(\"%02X\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-02",
+      "description": "rot13 this: Hello, World!",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"Hello, World!\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        char c = s[i];\n        if (c >= 'a' && c <= 'z') {\n            c = (char)('a' + (c - 'a' + 13) % 26);\n        } else if (c >= 'A' && c <= 'Z') {\n            c = (char)('A' + (c - 'A' + 13) % 26);\n        }\n        putchar(c);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-03",
+      "description": "byte = 0xA5. add an even-parity bit (the bit that makes the total count of 1-bits even). just print that single bit, 0 or 1.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char byte = 0xA5;\n    unsigned char count = 0;\n    for (int i = 0; i < 8; i++) {\n        count = (unsigned char)(count + ((byte >> i) & 1));\n    }\n    unsigned char parity = (unsigned char)(count % 2);\n    printf(\"%u\\n\", parity);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-04",
+      "description": "hex dump these bytes, lowercase, space separated, one line: 0x00 0x1F 0xFF 0x7A",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char data[] = {0x00, 0x1F, 0xFF, 0x7A};\n    int n = (int)(sizeof(data) / sizeof(data[0]));\n    for (int i = 0; i < n; i++) {\n        printf(\"%02x\", data[i]);\n        if (i != n - 1) {\n            putchar(' ');\n        }\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-05",
+      "description": "a = karolin\nb = kathrin\ncompare position by position\ncount = number of positions where a and b differ\nprint count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    const char *a = \"karolin\";\n    const char *b = \"kathrin\";\n    int dist = 0;\n    size_t len = strlen(a);\n    for (size_t i = 0; i < len; i++) {\n        if (a[i] != b[i]) {\n            dist++;\n        }\n    }\n    printf(\"%d\\n\", dist);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-06",
+      "description": "add up the digits of 12345, then print that sum mod 10",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"12345\";\n    unsigned sum = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        sum += (unsigned)(s[i] - '0');\n    }\n    printf(\"%u\\n\", sum % 10);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-07",
+      "description": "xor checksum of the word checksum (xor every byte together). print it like 0xNN, uppercase hex, two digits.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"checksum\";\n    unsigned char x = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        x ^= (unsigned char)s[i];\n    }\n    printf(\"0x%02X\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-08",
+      "description": "how many bits are set to 1 in the byte 0xB6? just the count.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char byte = 0xB6;\n    int count = 0;\n    for (int i = 0; i < 8; i++) {\n        if ((byte >> i) & 1) {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-09",
+      "description": "rot13 is its own inverse. apply rot13 once to Uryyb, Jbeyq! and print what comes out.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"Uryyb, Jbeyq!\";\n    for (int i = 0; s[i] != '\\0'; i++) {\n        char c = s[i];\n        if (c >= 'a' && c <= 'z') {\n            c = (char)('a' + (c - 'a' + 13) % 26);\n        } else if (c >= 'A' && c <= 'Z') {\n            c = (char)('A' + (c - 'A' + 13) % 26);\n        }\n        putchar(c);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-10",
+      "description": "h = 0\nfor each character c in \"abc\" (in order):\n  h = (h * 31 + c) mod 1000000007\nprint final h",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"abc\";\n    unsigned long long h = 0;\n    const unsigned long long MOD = 1000000007ULL;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        h = (h * 31ULL + (unsigned long long)(unsigned char)s[i]) % MOD;\n    }\n    printf(\"%llu\\n\", h);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-11",
+      "description": "card = 4532015112830366\nstarting from the rightmost digit, double every second digit\nif a doubled digit is over 9, subtract 9 from it\nsum all the digits (doubled and untouched)\nif the total sum is divisible by 10, print PASS, else print FAIL",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    const char *num = \"4532015112830366\";\n    int len = (int)strlen(num);\n    int sum = 0;\n    int doubleIt = 0;\n    for (int i = len - 1; i >= 0; i--) {\n        int d = num[i] - '0';\n        if (doubleIt) {\n            d *= 2;\n            if (d > 9) {\n                d -= 9;\n            }\n        }\n        sum += d;\n        doubleIt = !doubleIt;\n    }\n    if (sum % 10 == 0) {\n        puts(\"PASS\");\n    } else {\n        puts(\"FAIL\");\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-12",
+      "description": "payload = 412345678903\nstarting from the rightmost digit of payload, double every second digit (the first one included)\nif a doubled digit exceeds 9, subtract 9\nsum everything, take mod 10, check = (10 - that) mod 10\nprint payload immediately followed by check, no space",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    const char *payload = \"412345678903\";\n    int len = (int)strlen(payload);\n    int sum = 0;\n    int doubleIt = 1;\n    for (int i = len - 1; i >= 0; i--) {\n        int d = payload[i] - '0';\n        if (doubleIt) {\n            d *= 2;\n            if (d > 9) {\n                d -= 9;\n            }\n        }\n        sum += d;\n        doubleIt = !doubleIt;\n    }\n    int check = (10 - (sum % 10)) % 10;\n    printf(\"%s%d\\n\", payload, check);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-13",
+      "description": "isbn-10 prefix = 030640615 (9 digits)\nmultiply digit 1 by 10, digit 2 by 9, ... digit 9 by 2, sum the products\ncheck = (11 - (sum mod 11)) mod 11\nif check is 10 print the letter X, otherwise print the digit\nprint the 9-digit prefix immediately followed by the check character",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *digits = \"030640615\";\n    int sum = 0;\n    for (int i = 0; i < 9; i++) {\n        int d = digits[i] - '0';\n        sum += d * (10 - i);\n    }\n    int check = (11 - (sum % 11)) % 11;\n    if (check == 10) {\n        printf(\"%sX\\n\", digits);\n    } else {\n        printf(\"%s%d\\n\", digits, check);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-14",
+      "description": "data = \"abcde\"\nsum1 = 0, sum2 = 0\nfor each byte b in data, in order:\n  sum1 = (sum1 + b) mod 255\n  sum2 = (sum2 + sum1) mod 255\nchecksum = (sum2 * 256) + sum1\nprint checksum as a plain decimal number",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const unsigned char *data = (const unsigned char *)\"abcde\";\n    unsigned sum1 = 0, sum2 = 0;\n    for (int i = 0; data[i] != '\\0'; i++) {\n        sum1 = (sum1 + data[i]) % 255;\n        sum2 = (sum2 + sum1) % 255;\n    }\n    unsigned checksum = sum2 * 256 + sum1;\n    printf(\"%u\\n\", checksum);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-15",
+      "description": "bytes = 1 2 3 4 5 6\nsum1 = 0, sum2 = 0\nfor each byte b in order:\n  sum1 = (sum1 + b) mod 255\n  sum2 = (sum2 + sum1) mod 255\nchecksum = sum2*256 + sum1\nprint it",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char data[] = {1, 2, 3, 4, 5, 6};\n    unsigned sum1 = 0, sum2 = 0;\n    int n = (int)(sizeof(data) / sizeof(data[0]));\n    for (int i = 0; i < n; i++) {\n        sum1 = (sum1 + data[i]) % 255;\n        sum2 = (sum2 + sum1) % 255;\n    }\n    unsigned checksum = sum2 * 256 + sum1;\n    printf(\"%u\\n\", checksum);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-16",
+      "description": "give me a hex dump, lowercase, space separated, single line, of 16 bytes valued 0 through 15 in increasing order",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char buf[16];\n    for (int i = 0; i < 16; i++) {\n        buf[i] = (unsigned char)i;\n    }\n    for (int i = 0; i < 16; i++) {\n        printf(\"%02x\", buf[i]);\n        if (i != 15) {\n            putchar(' ');\n        }\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-17",
+      "description": "bytes are the ascii values of M, a, n\npack them into one 24-bit number: (M<<16)|(a<<8)|n\nsplit that into four 6-bit chunks, most significant chunk first\nmap each 6-bit value (0-63) through this alphabet, in order:\nABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\nprint the four resulting characters with no separators",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *alphabet =\n        \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\";\n    unsigned char b0 = 'M', b1 = 'a', b2 = 'n';\n    unsigned long triple = ((unsigned long)b0 << 16) |\n                            ((unsigned long)b1 << 8) | (unsigned long)b2;\n    for (int shift = 18; shift >= 0; shift -= 6) {\n        unsigned idx = (unsigned)((triple >> shift) & 0x3F);\n        putchar(alphabet[idx]);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-18",
+      "description": "compute the xor checksum (xor of every byte) of the word foo, and separately of the word bar. print: foo=<value> bar=<value> winner=<foo, bar, or equal>, using whichever checksum value is bigger to decide the winner",
+      "stdin": null,
+      "c": "#include <stdio.h>\nstatic unsigned char xorChecksum(const char *s) {\n    unsigned char x = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        x ^= (unsigned char)s[i];\n    }\n    return x;\n}\nint main(void) {\n    unsigned char a = xorChecksum(\"foo\");\n    unsigned char b = xorChecksum(\"bar\");\n    const char *winner;\n    if (a > b) {\n        winner = \"foo\";\n    } else if (b > a) {\n        winner = \"bar\";\n    } else {\n        winner = \"equal\";\n    }\n    printf(\"foo=%u bar=%u winner=%s\\n\", a, b, winner);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-19",
+      "description": "xor these bytes together into one parity byte: 0xC3 0x5A 0x99 0x66. print the result as two uppercase hex digits.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char data[] = {0xC3, 0x5A, 0x99, 0x66};\n    unsigned char parity = 0;\n    int n = (int)(sizeof(data) / sizeof(data[0]));\n    for (int i = 0; i < n; i++) {\n        parity ^= data[i];\n    }\n    printf(\"%02X\\n\", parity);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-20",
+      "description": "word = TEST\nsum the ascii byte values of word, then take that sum mod 256\nchecksum = (256 - that) mod 256\nprint checksum twice: once as a plain decimal number, once as 0x followed by two uppercase hex digits, space separated",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"TEST\";\n    unsigned sum = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        sum += (unsigned char)s[i];\n    }\n    unsigned char mod = (unsigned char)(sum % 256);\n    unsigned char checksum = (unsigned char)((256 - mod) % 256);\n    printf(\"%u 0x%02X\\n\", checksum, checksum);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-21",
+      "description": "shift every letter in 'attack at dawn' forward by 5 places in the alphabet, wrapping z back around to a. leave spaces untouched. keep everything lowercase.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *s = \"attack at dawn\";\n    int shift = 5;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        char c = s[i];\n        if (c >= 'a' && c <= 'z') {\n            c = (char)('a' + (c - 'a' + shift) % 26);\n        }\n        putchar(c);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-22",
+      "description": "add up these bytes: 10 20 30 40 50. take the sum mod 256. print the plain number.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned char data[] = {10, 20, 30, 40, 50};\n    unsigned sum = 0;\n    int n = (int)(sizeof(data) / sizeof(data[0]));\n    for (int i = 0; i < n; i++) {\n        sum += data[i];\n    }\n    printf(\"%u\\n\", sum % 256);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-23",
+      "description": "a = 1011101\nb = 1001001\ncompare character by character\ncount how many positions differ\nprint the count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    const char *a = \"1011101\";\n    const char *b = \"1001001\";\n    int count = 0;\n    size_t len = strlen(a);\n    for (size_t i = 0; i < len; i++) {\n        if (a[i] != b[i]) {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-24",
+      "description": "h1 = 0\nfor each character c in \"left\": h1 = (h1*131 + c) mod 65521\nh2 = 0\nfor each character c in \"right\": h2 = (h2*131 + c) mod 65521\nprint: left=<h1> right=<h2> winner=<left, right, or equal>, picking whichever hash value is bigger",
+      "stdin": null,
+      "c": "#include <stdio.h>\nstatic unsigned long polyHash(const char *s) {\n    unsigned long h = 0;\n    const unsigned long MOD = 65521UL;\n    for (int i = 0; s[i] != '\\0'; i++) {\n        h = (h * 131UL + (unsigned long)(unsigned char)s[i]) % MOD;\n    }\n    return h;\n}\nint main(void) {\n    unsigned long h1 = polyHash(\"left\");\n    unsigned long h2 = polyHash(\"right\");\n    const char *winner;\n    if (h1 > h2) {\n        winner = \"left\";\n    } else if (h2 > h1) {\n        winner = \"right\";\n    } else {\n        winner = \"equal\";\n    }\n    printf(\"left=%lu right=%lu winner=%s\\n\", h1, h2, winner);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-25",
+      "description": "prefix = 978030640615 (12 digits)\nweights alternate 1,3,1,3,... starting with weight 1 on the first digit\nmultiply each digit by its weight and sum everything\ncheck = (10 - (sum mod 10)) mod 10\nprint the 12-digit prefix immediately followed by the single check digit",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *prefix = \"978030640615\";\n    int sum = 0;\n    for (int i = 0; i < 12; i++) {\n        int d = prefix[i] - '0';\n        int w = (i % 2 == 0) ? 1 : 3;\n        sum += d * w;\n    }\n    int check = (10 - (sum % 10)) % 10;\n    printf(\"%s%d\\n\", prefix, check);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-26",
+      "description": "buffer (20 bytes) = \"CALM checksum test!!\"\nprint it like a classic hex dump: for every 16-byte chunk, print the byte offset as 8 hex digits, two spaces, then each byte as two lowercase hex digits separated by spaces (add one extra space after the 8th byte in the row), then a space, a pipe, the bytes rendered as characters (non-printable ones shown as a dot), then a closing pipe\nafter all rows, print a final line: total bytes: 20",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    const unsigned char buf[21] = \"CALM checksum test!!\";\n    int total = 20;\n    for (int offset = 0; offset < total; offset += 16) {\n        printf(\"%08x  \", offset);\n        int lineLen = (total - offset < 16) ? (total - offset) : 16;\n        for (int i = 0; i < 16; i++) {\n            if (i < lineLen) {\n                printf(\"%02x \", buf[offset + i]);\n            } else {\n                printf(\"   \");\n            }\n            if (i == 7) {\n                putchar(' ');\n            }\n        }\n        printf(\" |\");\n        for (int i = 0; i < lineLen; i++) {\n            unsigned char c = buf[offset + i];\n            if (isprint(c)) {\n                putchar((char)c);\n            } else {\n                putchar('.');\n            }\n        }\n        printf(\"|\\n\");\n    }\n    printf(\"total bytes: %d\\n\", total);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-27",
+      "description": "data = \"HELLO123\"\npolynomial = 0x07\nto crc a byte into an 8-bit register: xor the register with the byte, then repeat 8 times: if the top bit of the register is set, shift the register left one and xor with the polynomial; otherwise just shift left one (keep only the low 8 bits each time)\nfirst print the line 'polynomial: 0x07'\nthen run the whole thing starting with the register at 0x00, printing \"after '<char>': crc=0x<hex>\" for every byte processed, prefixed by a line '--- init 0x00 ---'\nthen do the exact same thing again but starting the register at 0xFF instead, prefixed by '--- init 0xFF ---'\nfinally print the two final register values as 'final crc8 (init 0x00): 0x<hex>' and 'final crc8 (init 0xFF): 0x<hex>'",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nstatic unsigned char crc8(const unsigned char *data, int len,\n                           unsigned char init, int verbose) {\n    unsigned char poly = 0x07;\n    unsigned char crc = init;\n    for (int i = 0; i < len; i++) {\n        crc ^= data[i];\n        for (int bit = 0; bit < 8; bit++) {\n            if (crc & 0x80) {\n                crc = (unsigned char)((crc << 1) ^ poly);\n            } else {\n                crc = (unsigned char)(crc << 1);\n            }\n        }\n        if (verbose) {\n            printf(\"after '%c': crc=0x%02X\\n\", data[i], crc);\n        }\n    }\n    return crc;\n}\n\nint main(void) {\n    const unsigned char *data = (const unsigned char *)\"HELLO123\";\n    int len = (int)strlen((const char *)data);\n    printf(\"polynomial: 0x07\\n\");\n    printf(\"--- init 0x00 ---\\n\");\n    unsigned char crcZero = crc8(data, len, 0x00, 1);\n    printf(\"--- init 0xFF ---\\n\");\n    unsigned char crcFF = crc8(data, len, 0xFF, 1);\n    printf(\"final crc8 (init 0x00): 0x%02X\\n\", crcZero);\n    printf(\"final crc8 (init 0xFF): 0x%02X\\n\", crcFF);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-28",
+      "description": "data = \"CALMv1!\" (7 bytes)\nprocess it 3 bytes at a time using this alphabet:\nABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\nfor each group of up to 3 bytes (b0, b1, b2, missing ones treated as 0):\n  c0 = alphabet[b0 >> 2]\n  c1 = alphabet[((b0 & 3) << 4) | (b1 >> 4)]\n  c2 = alphabet[((b1 & 15) << 2) | (b2 >> 6)], or '=' if only 1 byte was available in this group\n  c3 = alphabet[b2 & 63], or '=' if fewer than 3 bytes were available in this group\nprint all the output characters back to back, one line, no separators",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nstatic const char *ALPHABET =\n    \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\";\n\nint main(void) {\n    const unsigned char *data = (const unsigned char *)\"CALMv1!\";\n    int len = (int)strlen((const char *)data);\n    int i = 0;\n    while (i < len) {\n        unsigned char b0 = data[i];\n        unsigned char b1 = (i + 1 < len) ? data[i + 1] : 0;\n        unsigned char b2 = (i + 2 < len) ? data[i + 2] : 0;\n        int remaining = len - i;\n        char c0 = ALPHABET[b0 >> 2];\n        char c1 = ALPHABET[((b0 & 0x03) << 4) | (b1 >> 4)];\n        char c2 = (remaining > 1) ? ALPHABET[((b1 & 0x0F) << 2) | (b2 >> 6)] : '=';\n        char c3 = (remaining > 2) ? ALPHABET[b2 & 0x3F] : '=';\n        putchar(c0);\n        putchar(c1);\n        putchar(c2);\n        putchar(c3);\n        i += 3;\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-29",
+      "description": "numbers = 4532015112830366, 6011111111111117, 1234567812345678, 79927398713\nfor each number, run the luhn check: starting from the rightmost digit, double every second digit, subtract 9 from any doubled digit over 9, sum everything, valid if the sum is divisible by 10\nprint one line per number: the number, a colon, a space, then PASS or FAIL\nafter all four, print: passing: <count> of 4",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nstatic int luhnValid(const char *num) {\n    int len = (int)strlen(num);\n    int sum = 0;\n    int doubleIt = 0;\n    for (int i = len - 1; i >= 0; i--) {\n        int d = num[i] - '0';\n        if (doubleIt) {\n            d *= 2;\n            if (d > 9) {\n                d -= 9;\n            }\n        }\n        sum += d;\n        doubleIt = !doubleIt;\n    }\n    return sum % 10 == 0;\n}\n\nint main(void) {\n    const char *numbers[4] = {\n        \"4532015112830366\",\n        \"6011111111111117\",\n        \"1234567812345678\",\n        \"79927398713\"\n    };\n    int passCount = 0;\n    for (int i = 0; i < 4; i++) {\n        int ok = luhnValid(numbers[i]);\n        printf(\"%s: %s\\n\", numbers[i], ok ? \"PASS\" : \"FAIL\");\n        if (ok) {\n            passCount++;\n        }\n    }\n    printf(\"passing: %d of 4\\n\", passCount);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-check-30",
+      "description": "encode two separate 5-byte groups into base32 using this alphabet:\nABCDEFGHIJKLMNOPQRSTUVWXYZ234567\ngroup 1 bytes (hex) = 48 65 6C 6C 6F\ngroup 2 bytes (hex) = 57 6F 72 6C 64\nfor each group: pack the 5 bytes into a 40-bit number, most significant byte first, then split that into eight 5-bit chunks (most significant chunk first), and map each chunk through the alphabet\nfor each group print two lines: 'input bytes:' followed by the 5 bytes as space-separated two-digit uppercase hex, then 'base32: ' followed by the 8-character result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nstatic void encodeBase32(const unsigned char *data, char *out) {\n    const char *alphabet = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567\";\n    unsigned long long bits = 0;\n    for (int i = 0; i < 5; i++) {\n        bits = (bits << 8) | data[i];\n    }\n    for (int i = 0; i < 8; i++) {\n        int shift = 35 - i * 5;\n        unsigned idx = (unsigned)((bits >> shift) & 0x1F);\n        out[i] = alphabet[idx];\n    }\n    out[8] = '\\0';\n}\n\nint main(void) {\n    unsigned char first[5] = {0x48, 0x65, 0x6C, 0x6C, 0x6F};\n    unsigned char second[5] = {0x57, 0x6F, 0x72, 0x6C, 0x64};\n    char out1[9];\n    char out2[9];\n    encodeBase32(first, out1);\n    encodeBase32(second, out2);\n    printf(\"input bytes:\");\n    for (int i = 0; i < 5; i++) {\n        printf(\" %02X\", first[i]);\n    }\n    putchar('\\n');\n    printf(\"base32: %s\\n\", out1);\n    printf(\"input bytes:\");\n    for (int i = 0; i < 5; i++) {\n        printf(\" %02X\", second[i]);\n    }\n    putchar('\\n');\n    printf(\"base32: %s\\n\", out2);\n    return 0;\n}\n"
+    }
+  ]
+}

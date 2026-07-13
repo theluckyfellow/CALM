@@ -1,0 +1,185 @@
+{
+  "batch": "c-strings",
+  "items": [
+    {
+      "id": "c-strings-01",
+      "description": "reverse this string for me: \"hello world\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"hello world\";\n    int n = (int)strlen(s);\n    for (int i = n - 1; i >= 0; i--) {\n        putchar(s[i]);\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-02",
+      "description": "make this all caps: \"the quick brown fox jumps over the lazy dog\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"the quick brown fox jumps over the lazy dog\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        putchar(toupper((unsigned char)s[i]));\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-03",
+      "description": "lowercase this shout: \"HELLO THERE GENERAL KENOBI\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"HELLO THERE GENERAL KENOBI\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        putchar(tolower((unsigned char)s[i]));\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-04",
+      "description": "vowel count (a e i o u) in \"supercalifragilisticexpialidocious\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"supercalifragilisticexpialidocious\";\n    int n = (int)strlen(s);\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        char c = s[i];\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-05",
+      "description": "count the consonants in \"the rain in spain\" (ignore spaces, vowels don't count)",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"the rain in spain\";\n    int n = (int)strlen(s);\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        char c = (char)tolower((unsigned char)s[i]);\n        int isVowel = (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u');\n        if (isalpha((unsigned char)c) && !isVowel) {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-06",
+      "description": "is \"racecar\" a palindrome? just tell me yes or no",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"racecar\";\n    int n = (int)strlen(s);\n    int isPal = 1;\n    for (int i = 0; i < n / 2; i++) {\n        if (s[i] != s[n - 1 - i]) {\n            isPal = 0;\n            break;\n        }\n    }\n    puts(isPal ? \"yes\" : \"no\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-07",
+      "description": "string: \"A man a plan a canal Panama\"\nstrip out anything that isn't a letter\nlowercase what's left\ncheck if it reads the same backward\nprint yes or no",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"A man a plan a canal Panama\";\n    int n = (int)strlen(s);\n    char clean[64];\n    int j = 0;\n    for (int i = 0; i < n; i++) {\n        if (isalpha((unsigned char)s[i])) {\n            clean[j] = (char)tolower((unsigned char)s[i]);\n            j++;\n        }\n    }\n    clean[j] = 0;\n    int isPal = 1;\n    for (int i = 0; i < j / 2; i++) {\n        if (clean[i] != clean[j - 1 - i]) {\n            isPal = 0;\n            break;\n        }\n    }\n    puts(isPal ? \"yes\" : \"no\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-08",
+      "description": "caesar-shift \"attack at dawn\" forward by 3 letters, wrap z back to a, leave spaces alone",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"attack at dawn\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        char c = s[i];\n        if (c >= 'a' && c <= 'z') {\n            s[i] = (char)('a' + (c - 'a' + 3) % 26);\n        }\n    }\n    puts(s);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-09",
+      "description": "shift every letter in \"MJQQT BTWQI\" backward by 5 through the alphabet, wrapping around, keep the space where it is, print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"MJQQT BTWQI\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        char c = s[i];\n        if (c >= 'A' && c <= 'Z') {\n            s[i] = (char)('A' + (c - 'A' + 26 - 5) % 26);\n        }\n    }\n    puts(s);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-10",
+      "description": "word count of \"a stitch in time saves nine and a penny saved is a penny earned\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"a stitch in time saves nine and a penny saved is a penny earned\";\n    int n = (int)strlen(s);\n    int words = 0;\n    int inWord = 0;\n    for (int i = 0; i < n; i++) {\n        if (s[i] != ' ') {\n            if (!inWord) {\n                words++;\n                inWord = 1;\n            }\n        } else {\n            inWord = 0;\n        }\n    }\n    printf(\"%d\", words);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-11",
+      "description": "string: \"mississippi\"\nfor every distinct letter that shows up, print \"letter: count\"\nalphabetical order, one per line",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"mississippi\";\n    int counts[26] = {0};\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        counts[s[i] - 'a']++;\n    }\n    for (int letter = 0; letter < 26; letter++) {\n        if (counts[letter] > 0) {\n            printf(\"%c: %d\", 'a' + letter, counts[letter]);\n            puts(\"\");\n        }\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-12",
+      "description": "give me the capitalized initials of \"martin luther king junior\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"martin luther king junior\";\n    int n = (int)strlen(s);\n    int atStart = 1;\n    for (int i = 0; i < n; i++) {\n        if (s[i] == ' ') {\n            atStart = 1;\n        } else if (atStart) {\n            putchar(toupper((unsigned char)s[i]));\n            atStart = 0;\n        }\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-13",
+      "description": "title-case \"the lord of the rings\" -- capitalize the first letter of each word",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"the lord of the rings\";\n    int n = (int)strlen(s);\n    int atStart = 1;\n    for (int i = 0; i < n; i++) {\n        if (s[i] == ' ') {\n            atStart = 1;\n        } else {\n            if (atStart) {\n                s[i] = (char)toupper((unsigned char)s[i]);\n            }\n            atStart = 0;\n        }\n    }\n    puts(s);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-14",
+      "description": "strip every single space out of \"l i k e   t h i s\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"l i k e   t h i s\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        if (s[i] != ' ') {\n            putchar(s[i]);\n        }\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-15",
+      "description": "flip the word order in \"one two three four\" so it reads back to front, words spelled normally",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"one two three four\";\n    char *words[16];\n    int count = 0;\n    char *tok = strtok(s, \" \");\n    while (tok != NULL) {\n        words[count] = tok;\n        count++;\n        tok = strtok(NULL, \" \");\n    }\n    for (int i = count - 1; i >= 0; i--) {\n        printf(\"%s\", words[i]);\n        if (i > 0) {\n            putchar(' ');\n        }\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-16",
+      "description": "longest word in \"a journey of a thousand miles begins with a single step\"?",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"a journey of a thousand miles begins with a single step\";\n    char best[32] = \"\";\n    char *tok = strtok(s, \" \");\n    while (tok != NULL) {\n        if (strlen(tok) > strlen(best)) {\n            strcpy(best, tok);\n        }\n        tok = strtok(NULL, \" \");\n    }\n    puts(best);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-17",
+      "description": "how many times does 'e' show up in \"the elephant elegantly ate eleven eggs\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"the elephant elegantly ate eleven eggs\";\n    int n = (int)strlen(s);\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (s[i] == 'e') {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-18",
+      "description": "string: \"Hello There General Kenobi\"\ncount the uppercase letters\ncount the lowercase letters\nprint \"upper: N\" then \"lower: N\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"Hello There General Kenobi\";\n    int n = (int)strlen(s);\n    int upper = 0;\n    int lower = 0;\n    for (int i = 0; i < n; i++) {\n        if (isupper((unsigned char)s[i])) {\n            upper++;\n        } else if (islower((unsigned char)s[i])) {\n            lower++;\n        }\n    }\n    printf(\"upper: %d\", upper);\n    puts(\"\");\n    printf(\"lower: %d\", lower);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-19",
+      "description": "swap the case of every letter in \"Hello World\", upper to lower and lower to upper",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"Hello World\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        if (isupper((unsigned char)s[i])) {\n            s[i] = (char)tolower((unsigned char)s[i]);\n        } else if (islower((unsigned char)s[i])) {\n            s[i] = (char)toupper((unsigned char)s[i]);\n        }\n    }\n    puts(s);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-20",
+      "description": "how many digits are in \"Room 42, Aisle 7, Bin 108\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"Room 42, Aisle 7, Bin 108\";\n    int n = (int)strlen(s);\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (isdigit((unsigned char)s[i])) {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-21",
+      "description": "count the punctuation marks in \"Wait... what?! No, really -- stop.\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"Wait... what?! No, really -- stop.\";\n    int n = (int)strlen(s);\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (ispunct((unsigned char)s[i])) {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-22",
+      "description": "character count of \"antidisestablishmentarianism\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"antidisestablishmentarianism\";\n    printf(\"%d\", (int)strlen(s));\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-23",
+      "description": "reverse the letters inside each word of \"pack my box with five dozen liquor jugs\" but keep the word order as-is",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"pack my box with five dozen liquor jugs\";\n    char *tok = strtok(s, \" \");\n    int first = 1;\n    while (tok != NULL) {\n        if (!first) {\n            putchar(' ');\n        }\n        first = 0;\n        int len = (int)strlen(tok);\n        for (int i = len - 1; i >= 0; i--) {\n            putchar(tok[i]);\n        }\n        tok = strtok(NULL, \" \");\n    }\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-24",
+      "description": "caesar-shift \"Meet me at midnight\" forward by 7, wrap around, keep letter casing, leave spaces",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"Meet me at midnight\";\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        char c = s[i];\n        if (c >= 'a' && c <= 'z') {\n            s[i] = (char)('a' + (c - 'a' + 7) % 26);\n        } else if (c >= 'A' && c <= 'Z') {\n            s[i] = (char)('A' + (c - 'A' + 7) % 26);\n        }\n    }\n    puts(s);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-25",
+      "description": "how many times does the whole word \"the\" appear in \"the cat sat on the mat while the dog watched\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"the cat sat on the mat while the dog watched\";\n    int count = 0;\n    char *tok = strtok(s, \" \");\n    while (tok != NULL) {\n        if (strcmp(tok, \"the\") == 0) {\n            count++;\n        }\n        tok = strtok(NULL, \" \");\n    }\n    printf(\"%d\", count);\n    puts(\"\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-26",
+      "description": "string: \"the early bird catches the worm but the second mouse gets the cheese\"\nprint \"chars: N\" total character count\nprint \"words: N\" word count\nprint \"vowels: N\" vowel count\nprint \"longest: word\" the longest word",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    const char *s = \"the early bird catches the worm but the second mouse gets the cheese\";\n    int n = (int)strlen(s);\n\n    int chars = n;\n\n    int words = 0;\n    int inWord = 0;\n    for (int i = 0; i < n; i++) {\n        if (s[i] != ' ') {\n            if (!inWord) {\n                words++;\n                inWord = 1;\n            }\n        } else {\n            inWord = 0;\n        }\n    }\n\n    int vowels = 0;\n    for (int i = 0; i < n; i++) {\n        char c = (char)tolower((unsigned char)s[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n            vowels++;\n        }\n    }\n\n    char copy[128];\n    strcpy(copy, s);\n    char best[32] = \"\";\n    char *tok = strtok(copy, \" \");\n    while (tok != NULL) {\n        if (strlen(tok) > strlen(best)) {\n            strcpy(best, tok);\n        }\n        tok = strtok(NULL, \" \");\n    }\n\n    printf(\"chars: %d\", chars);\n    puts(\"\");\n    printf(\"words: %d\", words);\n    puts(\"\");\n    printf(\"vowels: %d\", vowels);\n    puts(\"\");\n    printf(\"longest: %s\", best);\n    puts(\"\");\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-27",
+      "description": "string: \"strawberry shortcake\"\nbuild a letter frequency chart: for each letter a-z that appears (ignore spaces/case), print the letter, a colon, then that many asterisks, alphabetical order\nthen print \"most common: X\" for whichever letter had the highest count (ties go to the earlier letter)",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    const char *s = \"strawberry shortcake\";\n    int counts[26] = {0};\n    int n = (int)strlen(s);\n\n    for (int i = 0; i < n; i++) {\n        char c = s[i];\n        if (isalpha((unsigned char)c)) {\n            counts[tolower((unsigned char)c) - 'a']++;\n        }\n    }\n\n    for (int letter = 0; letter < 26; letter++) {\n        if (counts[letter] > 0) {\n            printf(\"%c: \", 'a' + letter);\n            for (int k = 0; k < counts[letter]; k++) {\n                putchar('*');\n            }\n            puts(\"\");\n        }\n    }\n\n    int bestLetter = 0;\n    int bestCount = 0;\n    for (int letter = 0; letter < 26; letter++) {\n        if (counts[letter] > bestCount) {\n            bestCount = counts[letter];\n            bestLetter = letter;\n        }\n    }\n\n    printf(\"most common: %c\", 'a' + bestLetter);\n    puts(\"\");\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-28",
+      "description": "string: \"the wind and the willow by the river bend\"\nprint \"titlecase: ...\" with every word capitalized\nprint \"reversedwords: ...\" with the word order flipped but words spelled normally\nprint \"nospaces: ...\" with every space removed from the original",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    const char *original = \"the wind and the willow by the river bend\";\n    int n = (int)strlen(original);\n\n    char titled[64];\n    strcpy(titled, original);\n    int atStart = 1;\n    for (int i = 0; i < n; i++) {\n        if (titled[i] == ' ') {\n            atStart = 1;\n        } else {\n            if (atStart) {\n                titled[i] = (char)toupper((unsigned char)titled[i]);\n            }\n            atStart = 0;\n        }\n    }\n    printf(\"titlecase: %s\", titled);\n    puts(\"\");\n\n    char reversedCopy[64];\n    strcpy(reversedCopy, original);\n    char *words[16];\n    int count = 0;\n    char *tok = strtok(reversedCopy, \" \");\n    while (tok != NULL) {\n        words[count] = tok;\n        count++;\n        tok = strtok(NULL, \" \");\n    }\n    printf(\"reversedwords: \");\n    for (int i = count - 1; i >= 0; i--) {\n        printf(\"%s\", words[i]);\n        if (i > 0) {\n            putchar(' ');\n        }\n    }\n    puts(\"\");\n\n    printf(\"nospaces: \");\n    for (int i = 0; i < n; i++) {\n        if (original[i] != ' ') {\n            putchar(original[i]);\n        }\n    }\n    puts(\"\");\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-29",
+      "description": "string: \"level up now\"\ncaesar-shift every letter forward by 4, wrapping, keep case, leave spaces, print \"shifted: ...\"\ncount the vowels in the shifted result, print \"vowels: N\"\nstrip spaces from the shifted result and check if it's a palindrome, print \"palindrome: yes\" or \"palindrome: no\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[] = \"level up now\";\n    int n = (int)strlen(s);\n\n    for (int i = 0; i < n; i++) {\n        char c = s[i];\n        if (c >= 'a' && c <= 'z') {\n            s[i] = (char)('a' + (c - 'a' + 4) % 26);\n        } else if (c >= 'A' && c <= 'Z') {\n            s[i] = (char)('A' + (c - 'A' + 4) % 26);\n        }\n    }\n    printf(\"shifted: %s\", s);\n    puts(\"\");\n\n    int vowels = 0;\n    for (int i = 0; i < n; i++) {\n        char c = (char)tolower((unsigned char)s[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n            vowels++;\n        }\n    }\n    printf(\"vowels: %d\", vowels);\n    puts(\"\");\n\n    char clean[32];\n    int j = 0;\n    for (int i = 0; i < n; i++) {\n        if (s[i] != ' ') {\n            clean[j] = s[i];\n            j++;\n        }\n    }\n    clean[j] = 0;\n\n    int isPal = 1;\n    for (int i = 0; i < j / 2; i++) {\n        if (clean[i] != clean[j - 1 - i]) {\n            isPal = 0;\n            break;\n        }\n    }\n    printf(\"palindrome: %s\", isPal ? \"yes\" : \"no\");\n    puts(\"\");\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-strings-30",
+      "description": "string: \"big black bug bit a big black bear\"\nfor each word print \"word: length\"\nthen print \"average: N\" the average word length rounded down\nthen print \"shortest: word\" and \"longest: word\"",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"big black bug bit a big black bear\";\n    char copy[64];\n    strcpy(copy, s);\n\n    int totalLength = 0;\n    int wordCount = 0;\n    char shortest[32] = \"\";\n    char longest[32] = \"\";\n\n    char *tok = strtok(copy, \" \");\n    while (tok != NULL) {\n        int len = (int)strlen(tok);\n        printf(\"%s: %d\", tok, len);\n        puts(\"\");\n        totalLength += len;\n        wordCount++;\n\n        if (shortest[0] == 0 || len < (int)strlen(shortest)) {\n            strcpy(shortest, tok);\n        }\n        if (len > (int)strlen(longest)) {\n            strcpy(longest, tok);\n        }\n\n        tok = strtok(NULL, \" \");\n    }\n\n    int average = totalLength / wordCount;\n    printf(\"average: %d\", average);\n    puts(\"\");\n    printf(\"shortest: %s\", shortest);\n    puts(\"\");\n    printf(\"longest: %s\", longest);\n    puts(\"\");\n\n    return 0;\n}\n"
+    }
+  ]
+}

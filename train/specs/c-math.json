@@ -1,0 +1,185 @@
+{
+  "batch": "c-math",
+  "items": [
+    {
+      "id": "c-math-01",
+      "description": "is 97 prime? just tell me yes or no",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 97, isPrime = 1;\n    if (n < 2) isPrime = 0;\n    for (int i = 2; i * i <= n && isPrime; i++) {\n        if (n % i == 0) isPrime = 0;\n    }\n    printf(isPrime ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-02",
+      "description": "find the gcd of 462 and 1071",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int a = 462, b = 1071;\n    while (b != 0) {\n        int t = b;\n        b = a % b;\n        a = t;\n    }\n    printf(\"%d\\n\", a);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-03",
+      "description": "compute 10 factorial",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    long long result = 1;\n    for (int i = 1; i <= 10; i++) result *= i;\n    printf(\"%lld\\n\", result);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-04",
+      "description": "give me the first 15 triangular numbers, space separated",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 15; i++) {\n        sum += i;\n        printf(\"%d \", sum);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-05",
+      "description": "how many divisors does 360 have",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 360, count = 0;\n    for (int d = 1; d <= n; d++) {\n        if (n % d == 0) count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-06",
+      "description": "is 1444 a perfect square? if so print the root",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 1444;\n    int root = 0;\n    while (root * root < n) root++;\n    if (root * root == n) {\n        printf(\"yes %d\\n\", root);\n    } else {\n        printf(\"no\\n\");\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-07",
+      "description": "sum up the first 50 fibonacci numbers",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    unsigned long long a = 0, b = 1, sum = 0;\n    for (int i = 0; i < 50; i++) {\n        sum += a;\n        unsigned long long next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"%llu\\n\", sum);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-08",
+      "description": "is 233 a fibonacci number, yes or no",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int target = 233;\n    long a = 0, b = 1;\n    int found = (target == 0);\n    while (a <= target) {\n        if (a == target) { found = 1; break; }\n        long next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(found ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-09",
+      "description": "digit sum of 987654",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 987654, sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-10",
+      "description": "is 28 a perfect number",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 28, sum = 0;\n    for (int d = 1; d < n; d++) {\n        if (n % d == 0) sum += d;\n    }\n    printf(sum == n ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-11",
+      "description": "gimme a program that prints the first 20 fibonacci numbers, comma separated",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    long long a = 0, b = 1;\n    for (int i = 0; i < 20; i++) {\n        printf(\"%lld\", a);\n        if (i < 19) printf(\", \");\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-12",
+      "description": "lcm of 24 and 36",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint gcd(int a, int b) {\n    while (b != 0) {\n        int t = b;\n        b = a % b;\n        a = t;\n    }\n    return a;\n}\nint main(void) {\n    int a = 24, b = 36;\n    printf(\"%d\\n\", a / gcd(a, b) * b);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-13",
+      "description": "run the collatz sequence starting at 27, print every step then the total step count",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    long n = 27;\n    int steps = 0;\n    printf(\"%ld\", n);\n    while (n != 1) {\n        if (n % 2 == 0) n = n / 2;\n        else n = 3 * n + 1;\n        steps++;\n        printf(\" -> %ld\", n);\n    }\n    printf(\"\\nsteps: %d\\n\", steps);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-14",
+      "description": "keep summing the digits of 9875 until you get one digit, show each step arrow-separated",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint digitSum(int n) {\n    int sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    return sum;\n}\nint main(void) {\n    int n = 9875;\n    printf(\"%d\", n);\n    while (n >= 10) {\n        n = digitSum(n);\n        printf(\" -> %d\", n);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-15",
+      "description": "list every perfect number under 10000",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int n = 2; n < 10000; n++) {\n        int sum = 0;\n        for (int d = 1; d < n; d++) {\n            if (n % d == 0) sum += d;\n        }\n        if (sum == n) printf(\"%d\\n\", n);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-16",
+      "description": "list all the happy numbers from 1 to 100, comma separated",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint isHappy(int n) {\n    while (n != 1 && n != 4) {\n        int sum = 0;\n        while (n > 0) {\n            int d = n % 10;\n            sum += d * d;\n            n /= 10;\n        }\n        n = sum;\n    }\n    return n == 1;\n}\nint main(void) {\n    int first = 1;\n    for (int i = 1; i <= 100; i++) {\n        if (isHappy(i)) {\n            if (!first) printf(\", \");\n            printf(\"%d\", i);\n            first = 0;\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-17",
+      "description": "print all primes up to 100",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int isComposite[101] = {0};\n    for (int i = 2; i <= 100; i++) {\n        if (!isComposite[i]) {\n            printf(\"%d \", i);\n            for (int j = i * i; j <= 100; j += i) {\n                isComposite[j] = 1;\n            }\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-18",
+      "description": "find every twin prime pair under 1000",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint isPrime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\nint main(void) {\n    for (int n = 3; n < 1000; n += 2) {\n        if (isPrime(n) && isPrime(n + 2)) {\n            printf(\"(%d, %d)\\n\", n, n + 2);\n        }\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-19",
+      "description": "find all 3-digit armstrong numbers",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int n = 100; n <= 999; n++) {\n        int a = n / 100, b = (n / 10) % 10, c = n % 10;\n        if (a * a * a + b * b * b + c * c * c == n) {\n            printf(\"%d\\n\", n);\n        }\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-20",
+      "description": "of the first 30 fibonacci numbers, print the ones divisible by 3",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    long long a = 0, b = 1;\n    for (int i = 0; i < 30; i++) {\n        if (a % 3 == 0) printf(\"%lld \", a);\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-21",
+      "description": "gcd and lcm of 12, 18, and 30",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint gcd(int a, int b) {\n    while (b != 0) {\n        int t = b;\n        b = a % b;\n        a = t;\n    }\n    return a;\n}\nint main(void) {\n    int a = 12, b = 18, c = 30;\n    int gcdAll = gcd(gcd(a, b), c);\n    int lcmAB = a / gcd(a, b) * b;\n    int lcmAll = lcmAB / gcd(lcmAB, c) * c;\n    printf(\"gcd: %d\\n\", gcdAll);\n    printf(\"lcm: %d\\n\", lcmAll);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-22",
+      "description": "sum of squares of the first 10 triangular numbers",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    long long sum = 0, tri = 0;\n    for (int i = 1; i <= 10; i++) {\n        tri += i;\n        sum += tri * tri;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-23",
+      "description": "prime factorization of 360, format like 2^3 * 3^2 * 5^1",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 360;\n    printf(\"%d = \", n);\n    int first = 1;\n    for (int p = 2; p <= n; p++) {\n        int exp = 0;\n        while (n % p == 0) {\n            n /= p;\n            exp++;\n        }\n        if (exp > 0) {\n            if (!first) printf(\" * \");\n            printf(\"%d^%d\", p, exp);\n            first = 0;\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-24",
+      "description": "classify 1 through 20 as deficient, abundant, or perfect",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int n = 1; n <= 20; n++) {\n        int sum = 0;\n        for (int d = 1; d < n; d++) {\n            if (n % d == 0) sum += d;\n        }\n        const char *kind;\n        if (sum < n) kind = \"deficient\";\n        else if (sum > n) kind = \"abundant\";\n        else kind = \"perfect\";\n        printf(\"%d: %s\\n\", n, kind);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-25",
+      "description": "factorial table from 1 to 12, use recursion",
+      "stdin": null,
+      "c": "#include <stdio.h>\nlong long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\nint main(void) {\n    for (int i = 1; i <= 12; i++) {\n        printf(\"%d! = %lld\\n\", i, factorial(i));\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-26",
+      "description": "sieve primes up to 200\nprint them 10 per line, right-aligned\ncount them\nthen find every twin prime pair in that same range and count those too",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    int limit = 200;\n    int isComposite[201] = {0};\n\n    for (int i = 2; i * i <= limit; i++) {\n        if (!isComposite[i]) {\n            for (int j = i * i; j <= limit; j += i) {\n                isComposite[j] = 1;\n            }\n        }\n    }\n\n    int count = 0;\n    int column = 0;\n    for (int n = 2; n <= limit; n++) {\n        if (!isComposite[n]) {\n            printf(\"%4d\", n);\n            count++;\n            column++;\n            if (column % 10 == 0) printf(\"\\n\");\n        }\n    }\n    if (column % 10 != 0) printf(\"\\n\");\n    printf(\"total primes: %d\\n\", count);\n\n    int twinCount = 0;\n    for (int n = 2; n <= limit - 2; n++) {\n        if (!isComposite[n] && !isComposite[n + 2]) {\n            printf(\"twin: (%d, %d)\\n\", n, n + 2);\n            twinCount++;\n        }\n    }\n    printf(\"total twin pairs: %d\\n\", twinCount);\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-27",
+      "description": "find the starting number under 10000 with the longest collatz chain\nprint a progress line every 2000 numbers checked\nalso count how many starting numbers produce a chain longer than 100 steps",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint collatzLength(long n) {\n    int length = 1;\n    while (n != 1) {\n        if (n % 2 == 0) {\n            n = n / 2;\n        } else {\n            n = 3 * n + 1;\n        }\n        length++;\n    }\n    return length;\n}\n\nint main(void) {\n    int bestStart = 1;\n    int bestLength = 1;\n    int longCount = 0;\n\n    for (int start = 1; start < 10000; start++) {\n        int length = collatzLength(start);\n        if (length > bestLength) {\n            bestLength = length;\n            bestStart = start;\n        }\n        if (length > 100) {\n            longCount++;\n        }\n        if (start % 2000 == 0) {\n            printf(\"checked up to %d, best start=%d length=%d\\n\",\n                   start, bestStart, bestLength);\n        }\n    }\n\n    printf(\"longest chain under 10000: start=%d length=%d\\n\", bestStart, bestLength);\n    printf(\"chains longer than 100 steps: %d\\n\", longCount);\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-28",
+      "description": "look-and-say sequence, first 10 terms, print each term with its length",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n\nvoid nextTerm(const char *cur, char *out) {\n    int i = 0, o = 0;\n    int len = (int)strlen(cur);\n    while (i < len) {\n        char digit = cur[i];\n        int count = 0;\n        while (i < len && cur[i] == digit) {\n            count++;\n            i++;\n        }\n        o += sprintf(out + o, \"%d%c\", count, digit);\n    }\n    out[o] = '\\0';\n}\n\nint main(void) {\n    char current[512] = \"1\";\n    char next[512];\n\n    for (int term = 1; term <= 10; term++) {\n        int len = (int)strlen(current);\n        printf(\"term %2d (len %3d): %s\\n\", term, len, current);\n        nextTerm(current, next);\n        strcpy(current, next);\n    }\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-29",
+      "description": "for every even number from 4 to 50, show every way to write it as a sum of two primes (goldbach), with a running total of pairs found",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main(void) {\n    int totalPairs = 0;\n\n    for (int n = 4; n <= 50; n += 2) {\n        int pairCount = 0;\n        printf(\"%d = \", n);\n        for (int p = 2; p <= n / 2; p++) {\n            int q = n - p;\n            if (isPrime(p) && isPrime(q)) {\n                if (pairCount > 0) printf(\", \");\n                printf(\"%d+%d\", p, q);\n                pairCount++;\n            }\n        }\n        printf(\" (%d pairs)\\n\", pairCount);\n        totalPairs += pairCount;\n    }\n\n    printf(\"total prime pairs across all sums: %d\\n\", totalPairs);\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-math-30",
+      "description": "find every amicable pair under 10000, print the divisor sums for both numbers in the pair, and report the smallest pair found",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint sumProperDivisors(int n) {\n    int sum = 0;\n    for (int d = 1; d <= n / 2; d++) {\n        if (n % d == 0) sum += d;\n    }\n    return sum;\n}\n\nint main(void) {\n    int pairCount = 0;\n    int smallestA = 0;\n    int smallestB = 0;\n\n    for (int a = 2; a < 10000; a++) {\n        int b = sumProperDivisors(a);\n        if (b > a && sumProperDivisors(b) == a) {\n            printf(\"(%d, %d) sums: %d and %d\\n\", a, b, b, a);\n            if (pairCount == 0) {\n                smallestA = a;\n                smallestB = b;\n            }\n            pairCount++;\n        }\n    }\n\n    printf(\"total amicable pairs found: %d\\n\", pairCount);\n    if (pairCount > 0) {\n        printf(\"smallest pair: (%d, %d)\\n\", smallestA, smallestB);\n    }\n\n    return 0;\n}\n"
+    }
+  ]
+}

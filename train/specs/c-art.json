@@ -1,0 +1,185 @@
+{
+  "batch": "c-art",
+  "items": [
+    {
+      "id": "c-art-01",
+      "description": "print a right triangle made of stars, 7 rows, row N has N stars, left-aligned",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int i = 1; i <= 7; i++) {\n        for (int j = 0; j < i; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-02",
+      "description": "upside down star triangle, 7 rows, row 1 has 7 stars shrinking down to 1 star on row 7",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int i = 7; i >= 1; i--) {\n        for (int j = 0; j < i; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-03",
+      "description": "right-aligned star triangle in a 7-char-wide field, 7 rows, row N has N stars flush against the right edge",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 7;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < i; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-04",
+      "description": "centered pyramid of stars\n7 rows\nrow i (1..7): (7-i) leading spaces then (2i-1) stars",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 7;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-05",
+      "description": "star diamond, widens for 7 rows up to 13 stars wide at the middle, then narrows back down over 6 more rows, centered",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 7;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('*');\n        putchar(10);\n    }\n    for (int i = n - 1; i >= 1; i--) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-06",
+      "description": "hollow rectangle border, 10 wide by 5 tall, made of # characters with spaces inside",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int w = 10, h = 5;\n    for (int r = 0; r < h; r++) {\n        for (int c = 0; c < w; c++) {\n            if (r == 0 || r == h - 1 || c == 0 || c == w - 1) putchar('#');\n            else putchar(' ');\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-07",
+      "description": "8x8 checkerboard using # and . alternating per cell",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 8;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < n; c++) {\n            putchar((r + c) % 2 == 0 ? '#' : '.');\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-08",
+      "description": "draw a 9x9 grid with a big X in it made of *, everything else blank",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 9;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < n; c++) {\n            if (c == r || c == n - 1 - r) putchar('*');\n            else putchar(' ');\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-09",
+      "description": "staircase, 6 rows\nrow i=1..6: (i-1) leading spaces then (7-i) '#' characters",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 6;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < i - 1; s++) putchar(' ');\n        for (int j = 0; j < n - i + 1; j++) putchar('#');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-10",
+      "description": "ascii wave: 5 rows tall, 40 columns wide, a single * per column tracing a repeating zigzag with period 8 and amplitude 2 around the middle row, rest blank",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#define ROWS 5\n#define COLS 40\nint main(void) {\n    char grid[ROWS][COLS];\n    int wave[8] = {0, 1, 2, 1, 0, -1, -2, -1};\n    for (int r = 0; r < ROWS; r++)\n        for (int c = 0; c < COLS; c++)\n            grid[r][c] = ' ';\n    for (int c = 0; c < COLS; c++) {\n        int row = 2 + wave[c % 8];\n        grid[row][c] = '*';\n    }\n    for (int r = 0; r < ROWS; r++) {\n        for (int c = 0; c < COLS; c++) putchar(grid[r][c]);\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-11",
+      "description": "6x6 spiral of numbers 1 through 36 winding clockwise inward from the top-left, right-aligned in 3-character columns, wrapped in a +/- border",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\n#define N 6\n\nstatic int grid[N][N];\n\nstatic void build_spiral(void) {\n    int top = 0, bottom = N - 1, left = 0, right = N - 1;\n    int val = 1;\n    while (top <= bottom && left <= right) {\n        for (int c = left; c <= right; c++) {\n            grid[top][c] = val++;\n        }\n        top++;\n        for (int r = top; r <= bottom; r++) {\n            grid[r][right] = val++;\n        }\n        right--;\n        if (top <= bottom) {\n            for (int c = right; c >= left; c--) {\n                grid[bottom][c] = val++;\n            }\n            bottom--;\n        }\n        if (left <= right) {\n            for (int r = bottom; r >= top; r--) {\n                grid[r][left] = val++;\n            }\n            left++;\n        }\n    }\n}\nstatic void print_border_line(void) {\n    putchar('+');\n    for (int c = 0; c < N; c++) {\n        putchar('-');\n        putchar('-');\n        putchar('-');\n    }\n    putchar('+');\n    putchar(10);\n}\nint main(void) {\n    build_spiral();\n    print_border_line();\n    for (int r = 0; r < N; r++) {\n        putchar('|');\n        for (int c = 0; c < N; c++) printf(\"%3d\", grid[r][c]);\n        putchar('|');\n        putchar(10);\n    }\n    print_border_line();\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-12",
+      "description": "blocky letter E, 5 rows tall 5 chars wide, using # for ink and . for blank, standard block-letter E shape",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *glyph_e[5] = {\n        \"#####\",\n        \"#....\",\n        \"###..\",\n        \"#....\",\n        \"#####\"\n    };\n    for (int r = 0; r < 5; r++) puts(glyph_e[r]);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-13",
+      "description": "hollow diamond outline (not filled), 7 rows widening then 6 rows narrowing, just the * edges with spaces inside",
+      "stdin": null,
+      "c": "#include <stdio.h>\nstatic void half_row(int n, int i) {\n    for (int s = 0; s < n - i; s++) putchar(' ');\n    if (i == 1) {\n        putchar('*');\n    } else {\n        putchar('*');\n        for (int s = 0; s < 2 * i - 3; s++) putchar(' ');\n        putchar('*');\n    }\n    putchar(10);\n}\nint main(void) {\n    int n = 7;\n    for (int i = 1; i <= n; i++) half_row(n, i);\n    for (int i = n - 1; i >= 1; i--) half_row(n, i);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-14",
+      "description": "counting right triangle, 9 rows, row N prints the digits 1 through N in order, e.g. row 3 is 123",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int i = 1; i <= 9; i++) {\n        for (int d = 1; d <= i; d++) putchar('0' + d);\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-15",
+      "description": "number pyramid, 5 rows, row N is centered and made entirely of the digit N repeated 2N-1 times",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 5;\n    for (int i = 1; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('0' + i);\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-16",
+      "description": "upside-down centered pyramid of stars, 7 rows, starts at 13 stars wide and shrinks to a single star, centered",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 7;\n    for (int i = n; i >= 1; i--) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-17",
+      "description": "hourglass shape out of stars, 5 rows narrowing to a point then 4 more rows widening back out, centered",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 5;\n    for (int i = n; i >= 1; i--) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('*');\n        putchar(10);\n    }\n    for (int i = 2; i <= n; i++) {\n        for (int s = 0; s < n - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('*');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-18",
+      "description": "9x9 box: # border around the edge, * forming both diagonals (an X) inside, blank everywhere else",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 9;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < n; c++) {\n            if (r == 0 || r == n - 1 || c == 0 || c == n - 1) putchar('#');\n            else if (c == r || c == n - 1 - r) putchar('*');\n            else putchar(' ');\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-19",
+      "description": "checkerboard with fat 2x2 squares, 10x10 grid total, alternating @ and space",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 10;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < n; c++) {\n            putchar(((r / 2) + (c / 2)) % 2 == 0 ? '@' : ' ');\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-20",
+      "description": "grid of four plus-signs: 9x9 field of dots, with a + cross centered at (row2,col2), (row2,col6), (row6,col2) and (row6,col6), each cross arm 1 cell long",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 9;\n    int centers[2] = {2, 6};\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < n; c++) {\n            char ch = '.';\n            for (int ci = 0; ci < 2; ci++) {\n                for (int cj = 0; cj < 2; cj++) {\n                    int cr = centers[ci], cc = centers[cj];\n                    int dr = r - cr, dc = c - cc;\n                    if (dr < 0) dr = -dr;\n                    if (dc < 0) dc = -dc;\n                    if ((r == cr && dc <= 1) || (c == cc && dr <= 1)) ch = '+';\n                }\n            }\n            putchar(ch);\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-21",
+      "description": "shrinking triangle of #, 5 rows, row 1 has 5 counting down to 1",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int i = 5; i >= 1; i--) {\n        for (int j = 0; j < i; j++) putchar('#');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-22",
+      "description": "vertical stripes, 8 rows by 12 columns, columns cycle through | then . then space, repeating",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char pattern[3] = {'|', '.', ' '};\n    int rows = 8, cols = 12;\n    for (int r = 0; r < rows; r++) {\n        for (int c = 0; c < cols; c++) putchar(pattern[c % 3]);\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-23",
+      "description": "pascal's triangle\n8 rows\ncentered, each number right-justified in a 4-char field\ntitle line 'Pascal's Triangle' with a 17-dash line under it",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\n#define ROWS 8\n\nstatic int tri[ROWS][ROWS];\n\nstatic void build_triangle(void) {\n    for (int r = 0; r < ROWS; r++) {\n        for (int c = 0; c <= r; c++) {\n            if (c == 0 || c == r) {\n                tri[r][c] = 1;\n            } else {\n                tri[r][c] = tri[r - 1][c - 1] + tri[r - 1][c];\n            }\n        }\n    }\n}\n\nstatic void print_row(int r) {\n    int leading_spaces = (ROWS - 1 - r) * 2;\n    for (int s = 0; s < leading_spaces; s++) {\n        putchar(' ');\n    }\n    for (int c = 0; c <= r; c++) {\n        printf(\"%4d\", tri[r][c]);\n    }\n    putchar(10);\n}\n\nstatic void print_title(void) {\n    puts(\"Pascal's Triangle\");\n    for (int i = 0; i < 17; i++) putchar('-');\n    putchar(10);\n}\n\nint main(void) {\n    build_triangle();\n    print_title();\n    for (int r = 0; r < ROWS; r++) {\n        print_row(r);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-24",
+      "description": "number diamond, 5 rows widening then 4 rows narrowing, every row filled with its own row number as the digit, centered",
+      "stdin": null,
+      "c": "#include <stdio.h>\nstatic void half_row(int n, int i) {\n    for (int s = 0; s < n - i; s++) putchar(' ');\n    for (int j = 0; j < 2 * i - 1; j++) putchar('0' + i);\n    putchar(10);\n}\nint main(void) {\n    int n = 5;\n    for (int i = 1; i <= n; i++) half_row(n, i);\n    for (int i = n - 1; i >= 1; i--) half_row(n, i);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-25",
+      "description": "blocky letter X, 5 rows 5 chars wide, # for ink . for blank",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *glyph_x[5] = {\n        \"#...#\",\n        \".#.#.\",\n        \"..#..\",\n        \".#.#.\",\n        \"#...#\"\n    };\n    for (int r = 0; r < 5; r++) puts(glyph_x[r]);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-26",
+      "description": "letter banner spelling ARC using blocky 5x5 letter glyphs made of #, letters separated by one space, the whole thing framed in a border of = characters",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\n#define GLYPH_ROWS 5\n#define GLYPH_COLS 5\n#define LETTER_COUNT 3\n\nstatic const char *glyph_a[GLYPH_ROWS] = {\n    \".###.\",\n    \"#...#\",\n    \"#####\",\n    \"#...#\",\n    \"#...#\"\n};\n\nstatic const char *glyph_r[GLYPH_ROWS] = {\n    \"####.\",\n    \"#...#\",\n    \"####.\",\n    \"#..#.\",\n    \"#...#\"\n};\n\nstatic const char *glyph_c[GLYPH_ROWS] = {\n    \".####\",\n    \"#....\",\n    \"#....\",\n    \"#....\",\n    \".####\"\n};\n\nstatic void print_frame_line(void) {\n    int width = LETTER_COUNT * GLYPH_COLS + (LETTER_COUNT - 1) + 2;\n    for (int i = 0; i < width; i++) putchar('=');\n    putchar(10);\n}\n\nint main(void) {\n    print_frame_line();\n    for (int r = 0; r < GLYPH_ROWS; r++) {\n        putchar('|');\n        printf(\"%s %s %s\", glyph_a[r], glyph_r[r], glyph_c[r]);\n        putchar('|');\n        putchar(10);\n    }\n    print_frame_line();\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-27",
+      "description": "hollow triangle, 5 rows, only the left edge, right edge, and the bottom row are *, everything else inside is blank",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int n = 5;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= i; j++) {\n            if (j == 1 || j == i || i == n) putchar('*');\n            else putchar(' ');\n        }\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-28",
+      "description": "concentric square rings, 11x11, ring 0 (outer edge) is #, ring 1 is *, ring 2 is ., ring 3 is +, then repeats for deeper rings, bordered top and bottom with a line of dashes",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\n#define N 11\n\nstatic char grid[N][N];\n\nstatic char ring_char(int depth) {\n    static const char chars[4] = {'#', '*', '.', '+'};\n    return chars[depth % 4];\n}\n\nstatic int ring_depth(int r, int c) {\n    int d1 = r;\n    int d2 = c;\n    int d3 = N - 1 - r;\n    int d4 = N - 1 - c;\n    int depth = d1;\n    if (d2 < depth) depth = d2;\n    if (d3 < depth) depth = d3;\n    if (d4 < depth) depth = d4;\n    return depth;\n}\n\nstatic void build_grid(void) {\n    for (int r = 0; r < N; r++) {\n        for (int c = 0; c < N; c++) {\n            grid[r][c] = ring_char(ring_depth(r, c));\n        }\n    }\n}\n\nstatic void print_border(void) {\n    for (int i = 0; i < N + 2; i++) putchar('-');\n    putchar(10);\n}\n\nint main(void) {\n    build_grid();\n    print_border();\n    for (int r = 0; r < N; r++) {\n        putchar('|');\n        for (int c = 0; c < N; c++) putchar(grid[r][c]);\n        putchar('|');\n        putchar(10);\n    }\n    print_border();\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-29",
+      "description": "an upward arrow: a 5-row pyramid of ^ for the head sitting on top of a 3-wide, 3-tall stem of | characters, everything centered",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int head = 5, shaft_w = 3, shaft_h = 3;\n    int width = 2 * head - 1;\n    for (int i = 1; i <= head; i++) {\n        for (int s = 0; s < head - i; s++) putchar(' ');\n        for (int j = 0; j < 2 * i - 1; j++) putchar('^');\n        putchar(10);\n    }\n    int pad = (width - shaft_w) / 2;\n    for (int r = 0; r < shaft_h; r++) {\n        for (int s = 0; s < pad; s++) putchar(' ');\n        for (int j = 0; j < shaft_w; j++) putchar('|');\n        putchar(10);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-art-30",
+      "description": "7x7 spiral of letters, A through Z repeating, winding clockwise inward from the top-left, each letter followed by a space",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\n#define N 7\n\nstatic char grid[N][N];\n\nstatic void build_letter_spiral(void) {\n    int top = 0, bottom = N - 1, left = 0, right = N - 1;\n    int idx = 0;\n    while (top <= bottom && left <= right) {\n        for (int c = left; c <= right; c++) {\n            grid[top][c] = 'A' + (idx % 26);\n            idx++;\n        }\n        top++;\n        for (int r = top; r <= bottom; r++) {\n            grid[r][right] = 'A' + (idx % 26);\n            idx++;\n        }\n        right--;\n        if (top <= bottom) {\n            for (int c = right; c >= left; c--) {\n                grid[bottom][c] = 'A' + (idx % 26);\n                idx++;\n            }\n            bottom--;\n        }\n        if (left <= right) {\n            for (int r = bottom; r >= top; r--) {\n                grid[r][left] = 'A' + (idx % 26);\n                idx++;\n            }\n            left++;\n        }\n    }\n}\n\nstatic void print_grid(void) {\n    for (int r = 0; r < N; r++) {\n        for (int c = 0; c < N; c++) {\n            putchar(grid[r][c]);\n            putchar(' ');\n        }\n        putchar(10);\n    }\n}\n\nint main(void) {\n    build_letter_spiral();\n    print_grid();\n    return 0;\n}\n"
+    }
+  ]
+}

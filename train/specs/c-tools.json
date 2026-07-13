@@ -1,0 +1,185 @@
+{
+  "batch": "c-tools",
+  "items": [
+    {
+      "id": "c-tools-01",
+      "description": "Give me a table converting Celsius to Fahrenheit for 0, 20, 40, 60, 80, and 100 degrees. Print each line as '<C> C = <F> F' with F to 2 decimal places.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int c = 0; c <= 100; c += 20) {\n        double f = c * 9.0 / 5.0 + 32.0;\n        printf(\"%d C = %.2f F\\n\", c, f);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-02",
+      "description": "fahrenheit -> celsius table\nF values: 32, 62, 92, 122, 152, 182, 212 (step 30)\nformula: C = (F-32)*5/9\nline format: '<F> F = <C> C', C at 2 decimals",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int f = 32; f <= 212; f += 30) {\n        double c = (f - 32) * 5.0 / 9.0;\n        printf(\"%d F = %.2f C\\n\", f, c);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-03",
+      "description": "quick reference: convert -40, -17.8, 0, 37, and 100 Celsius to Fahrenheit. One line each, '<C> C = <F> F', C at 1 decimal, F at 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double temps[] = {-40.0, -17.8, 0.0, 37.0, 100.0};\n    for (int i = 0; i < 5; i++) {\n        double f = temps[i] * 9.0 / 5.0 + 32.0;\n        printf(\"%.1f C = %.2f F\\n\", temps[i], f);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-04",
+      "description": "miles to km for 1,2,3,4,5 miles. km = miles * 1.60934. print '<n> miles = <km> km', km to 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int m = 1; m <= 5; m++) {\n        double km = m * 1.60934;\n        printf(\"%d miles = %.2f km\\n\", m, km);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-05",
+      "description": "Table: km 10 through 50 (step 10) converted to miles. Use 1 km = 1/1.60934 miles. Format '<km> km = <mi> miles', 2 decimal places.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int k = 10; k <= 50; k += 10) {\n        double mi = k / 1.60934;\n        printf(\"%d km = %.2f miles\\n\", k, mi);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-06",
+      "description": "kg->lb converter, fixed weights 50,60,70,80,90,100 kg. lb = kg*2.20462. Output '<kg> kg = <lb> lb', lb to 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int kg = 50; kg <= 100; kg += 10) {\n        double lb = kg * 2.20462;\n        printf(\"%d kg = %.2f lb\\n\", kg, lb);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-07",
+      "description": "convert pounds to kilograms for 100, 120, 140, 160, 180, 200 lb (kg = lb/2.20462). print one line per value: '<lb> lb = <kg> kg', 2 decimal places.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    for (int lb = 100; lb <= 200; lb += 20) {\n        double kg = lb / 2.20462;\n        printf(\"%d lb = %.2f kg\\n\", lb, kg);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-08",
+      "description": "I run these distances in miles: 5K=3.1, 10K=6.2, half=13.1, full=26.2. Give me each in km too (km=miles*1.60934), one line: '<label>: <miles> miles = <km> km' with miles 1dp and km 2dp.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *labels[] = {\"5K\", \"10K\", \"Half\", \"Full\"};\n    double miles[] = {3.1, 6.2, 13.1, 26.2};\n    for (int i = 0; i < 4; i++) {\n        double km = miles[i] * 1.60934;\n        printf(\"%s: %.1f miles = %.2f km\\n\", labels[i], miles[i], km);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-09",
+      "description": "race distances in km: 5K=5, 10K=10, half=21.1, full=42.2. convert each to miles (miles=km/1.60934). format: '<label>: <km> km = <mi> miles', km 1 decimal, miles 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *labels[] = {\"5K\", \"10K\", \"Half\", \"Full\"};\n    double kms[] = {5.0, 10.0, 21.1, 42.2};\n    for (int i = 0; i < 4; i++) {\n        double mi = kms[i] / 1.60934;\n        printf(\"%s: %.1f km = %.2f miles\\n\", labels[i], kms[i], mi);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-10",
+      "description": "leap year checker for these years: 1900, 2000, 2024, 2023, 2100. rule: divisible by 4 and (not divisible by 100 or divisible by 400). print '<year>: leap' or '<year>: not leap'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint is_leap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);\n}\nint main(void) {\n    int years[] = {1900, 2000, 2024, 2023, 2100};\n    for (int i = 0; i < 5; i++) {\n        int y = years[i];\n        printf(\"%d: %s\\n\", y, is_leap(y) ? \"leap\" : \"not leap\");\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-11",
+      "description": "check if each of these is a leap year: 2028, 2029, 2032, 2100, 2400. Standard Gregorian rule. One verdict per line, '<year>: leap' / '<year>: not leap'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint is_leap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);\n}\nint main(void) {\n    int years[] = {2028, 2029, 2032, 2100, 2400};\n    for (int i = 0; i < 5; i++) {\n        int y = years[i];\n        printf(\"%d: %s\\n\", y, is_leap(y) ? \"leap\" : \"not leap\");\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-12",
+      "description": "leap-year audit\nyears: 1600, 1700, 1800, 2004, 2400\nfor each print '<year>: leap' or '<year>: not leap'\nthen print 'total leap years: <count>'",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint is_leap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);\n}\nint main(void) {\n    int years[] = {1600, 1700, 1800, 2004, 2400};\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        int y = years[i];\n        int leap = is_leap(y);\n        printf(\"%d: %s\\n\", y, leap ? \"leap\" : \"not leap\");\n        if (leap) count++;\n    }\n    printf(\"total leap years: %d\\n\", count);\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-13",
+      "description": "roman numerals for 4, 9, 14, 40, 90, 444, 1994, 3999. Standard subtractive notation. Print '<number> = <ROMAN>' per line.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nvoid to_roman(int n) {\n    int vals[] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};\n    const char *syms[] = {\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"};\n    printf(\"%d = \", n);\n    for (int i = 0; i < 13; i++) {\n        while (n >= vals[i]) {\n            printf(\"%s\", syms[i]);\n            n -= vals[i];\n        }\n    }\n    printf(\"\\n\");\n}\nint main(void) {\n    int nums[] = {4, 9, 14, 40, 90, 444, 1994, 3999};\n    for (int i = 0; i < 8; i++) to_roman(nums[i]);\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-14",
+      "description": "convert 58, 1666, 2024, 3888, and 49 to roman numerals, one per line as '<n> = <roman>'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nvoid to_roman(int n) {\n    int vals[] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};\n    const char *syms[] = {\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"};\n    printf(\"%d = \", n);\n    for (int i = 0; i < 13; i++) {\n        while (n >= vals[i]) {\n            printf(\"%s\", syms[i]);\n            n -= vals[i];\n        }\n    }\n    printf(\"\\n\");\n}\nint main(void) {\n    int nums[] = {58, 1666, 2024, 3888, 49};\n    for (int i = 0; i < 5; i++) to_roman(nums[i]);\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-15",
+      "description": "roman numeral -> number converter for these: IX, LVIII, MCMXCIV, MMXXIV, XL, CDXLIV, IV, MMMCMXCIX. Print '<roman> = <n>' for each, then a final line 'sum = <total>' adding up all the decoded values.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\nint value(char c) {\n    switch (c) {\n        case 'I': return 1;\n        case 'V': return 5;\n        case 'X': return 10;\n        case 'L': return 50;\n        case 'C': return 100;\n        case 'D': return 500;\n        case 'M': return 1000;\n        default: return 0;\n    }\n}\nint from_roman(const char *s) {\n    int total = 0;\n    int len = (int)strlen(s);\n    for (int i = 0; i < len; i++) {\n        int cur = value(s[i]);\n        int next = (i + 1 < len) ? value(s[i + 1]) : 0;\n        if (cur < next) {\n            total -= cur;\n        } else {\n            total += cur;\n        }\n    }\n    return total;\n}\nint main(void) {\n    const char *romans[] = {\n        \"IX\", \"LVIII\", \"MCMXCIV\", \"MMXXIV\", \"XL\", \"CDXLIV\", \"IV\", \"MMMCMXCIX\"\n    };\n    int sum = 0;\n    for (int i = 0; i < 8; i++) {\n        int v = from_roman(romans[i]);\n        printf(\"%s = %d\\n\", romans[i], v);\n        sum += v;\n    }\n    printf(\"sum = %d\\n\", sum);\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-16",
+      "description": "what day of the week were/are these dates on (proleptic Gregorian calendar, Zeller's congruence): 2000-01-01, 2024-07-04, 1999-12-31, 2026-07-12? Print '<date>: <Weekday>' per line.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nconst char *dow(int y, int m, int d) {\n    if (m < 3) { m += 12; y -= 1; }\n    int k = y % 100;\n    int j = y / 100;\n    int h = (d + (13 * (m + 1)) / 5 + k + k / 4 + j / 4 + 5 * j) % 7;\n    const char *names[] = {\"Saturday\", \"Sunday\", \"Monday\", \"Tuesday\",\n                            \"Wednesday\", \"Thursday\", \"Friday\"};\n    return names[h];\n}\nint main(void) {\n    printf(\"2000-01-01: %s\\n\", dow(2000, 1, 1));\n    printf(\"2024-07-04: %s\\n\", dow(2024, 7, 4));\n    printf(\"1999-12-31: %s\\n\", dow(1999, 12, 31));\n    printf(\"2026-07-12: %s\\n\", dow(2026, 7, 12));\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-17",
+      "description": "day-of-week lookup, no calendar app needed. Dates: 1776-07-04, 1969-07-20, 2038-01-19, 1492-10-12. One line each: '<date>: <Weekday>' (proleptic Gregorian calendar).",
+      "stdin": null,
+      "c": "#include <stdio.h>\nconst char *dow(int y, int m, int d) {\n    if (m < 3) { m += 12; y -= 1; }\n    int k = y % 100;\n    int j = y / 100;\n    int h = (d + (13 * (m + 1)) / 5 + k + k / 4 + j / 4 + 5 * j) % 7;\n    const char *names[] = {\"Saturday\", \"Sunday\", \"Monday\", \"Tuesday\",\n                            \"Wednesday\", \"Thursday\", \"Friday\"};\n    return names[h];\n}\nint main(void) {\n    printf(\"1776-07-04: %s\\n\", dow(1776, 7, 4));\n    printf(\"1969-07-20: %s\\n\", dow(1969, 7, 20));\n    printf(\"2038-01-19: %s\\n\", dow(2038, 1, 19));\n    printf(\"1492-10-12: %s\\n\", dow(1492, 10, 12));\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-18",
+      "description": "For these 2026 dates: Jan 3, Mar 14, May 9, Jul 12, Sep 6, Nov 21 - print the weekday for each as 'YYYY-MM-DD: Weekday' (Zeller's congruence), then a final line 'weekend days: <count>' counting how many landed on Saturday or Sunday.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\nconst char *dow(int y, int m, int d) {\n    if (m < 3) { m += 12; y -= 1; }\n    int k = y % 100;\n    int j = y / 100;\n    int h = (d + (13 * (m + 1)) / 5 + k + k / 4 + j / 4 + 5 * j) % 7;\n    const char *names[] = {\"Saturday\", \"Sunday\", \"Monday\", \"Tuesday\",\n                            \"Wednesday\", \"Thursday\", \"Friday\"};\n    return names[h];\n}\nint main(void) {\n    int years[] = {2026, 2026, 2026, 2026, 2026, 2026};\n    int months[] = {1, 3, 5, 7, 9, 11};\n    int days[] = {3, 14, 9, 12, 6, 21};\n    int weekend_count = 0;\n    for (int i = 0; i < 6; i++) {\n        const char *d = dow(years[i], months[i], days[i]);\n        printf(\"%04d-%02d-%02d: %s\\n\", years[i], months[i], days[i], d);\n        if (strcmp(d, \"Saturday\") == 0 || strcmp(d, \"Sunday\") == 0) {\n            weekend_count++;\n        }\n    }\n    printf(\"weekend days: %d\\n\", weekend_count);\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-19",
+      "description": "simple interest table\nprincipal = 1000\nrates: 2%, 4%, 6%\ntime = 5 years\nformula: SI = P*r*t/100\nfor each rate print 'rate <r>%: interest = <SI>, total = <P+SI>' (2 decimals)",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double p = 1000.0, t = 5.0;\n    double rates[] = {2.0, 4.0, 6.0};\n    for (int i = 0; i < 3; i++) {\n        double si = p * rates[i] * t / 100.0;\n        printf(\"rate %.1f%%: interest = %.2f, total = %.2f\\n\", rates[i], si, p + si);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-20",
+      "description": "compound interest, $1000 principal, 5% annual rate compounded yearly, show the running balance after each of years 1 through 5. Format: 'year <n>: amount = <amt>', 2 decimal places.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double p = 1000.0, r = 0.05;\n    double amount = p;\n    for (int t = 1; t <= 5; t++) {\n        amount *= (1.0 + r);\n        printf(\"year %d: amount = %.2f\\n\", t, amount);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-21",
+      "description": "Compare investment growth: principals 1000, 5000, 10000 at annual rates 3%, 5%, 8%, monthly compounding for 24 months (monthly rate = annual/12). For every principal/rate pair print 'principal <p> at <r>%: balance = <b>, interest = <b-p>' (2 decimals). Then show a month-by-month balance for principal 5000 at 5% for months 1-12 as 'month <n>: balance = <b>'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double principals[] = {1000.0, 5000.0, 10000.0};\n    double annual_rates[] = {0.03, 0.05, 0.08};\n    int months = 24;\n    printf(\"Summary (24 months, monthly compounding):\\n\");\n    for (int p = 0; p < 3; p++) {\n        for (int r = 0; r < 3; r++) {\n            double balance = principals[p];\n            double monthly_rate = annual_rates[r] / 12.0;\n            for (int m = 0; m < months; m++) {\n                balance *= (1.0 + monthly_rate);\n            }\n            double interest = balance - principals[p];\n            printf(\"  principal %.2f at %.1f%%: balance = %.2f, interest = %.2f\\n\",\n                   principals[p], annual_rates[r] * 100.0, balance, interest);\n        }\n    }\n    printf(\"\\nMonth-by-month detail for principal 5000.00 at 5.0%%:\\n\");\n    double balance2 = 5000.0;\n    double monthly_rate2 = 0.05 / 12.0;\n    for (int m = 1; m <= 12; m++) {\n        balance2 *= (1.0 + monthly_rate2);\n        printf(\"  month %2d: balance = %.2f\\n\", m, balance2);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-22",
+      "description": "bmi table\npeople: Alice 68kg/1.65m, Bob 90kg/1.80m, Cara 55kg/1.60m, Dan 100kg/1.75m\nBMI = weight / height^2\nprint '<name>: BMI = <bmi>' (2 decimals)",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    const char *names[] = {\"Alice\", \"Bob\", \"Cara\", \"Dan\"};\n    double weights[] = {68.0, 90.0, 55.0, 100.0};\n    double heights[] = {1.65, 1.80, 1.60, 1.75};\n    for (int i = 0; i < 4; i++) {\n        double bmi = weights[i] / (heights[i] * heights[i]);\n        printf(\"%s: BMI = %.2f\\n\", names[i], bmi);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-23",
+      "description": "Full BMI report for 8 people (name, weight kg, height m): Alice 50/1.65, Bob 95/1.80, Cara 60/1.60, Dan 110/1.90, Eve 72/1.70, Frank 58/1.75, Grace 85/1.78, Hank 66/1.60. Compute BMI = weight/height^2 and classify: <18.5 underweight, <25 normal, <30 overweight, else obese. Print each person's stats and category, then totals per category on the last line.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nconst char *classify(double bmi) {\n    if (bmi < 18.5) return \"underweight\";\n    if (bmi < 25.0) return \"normal\";\n    if (bmi < 30.0) return \"overweight\";\n    return \"obese\";\n}\nint main(void) {\n    const char *names[] = {\n        \"Alice\", \"Bob\", \"Cara\", \"Dan\", \"Eve\", \"Frank\", \"Grace\", \"Hank\"\n    };\n    double weights[] = {\n        50.0, 95.0, 60.0, 110.0, 72.0, 58.0, 85.0, 66.0\n    };\n    double heights[] = {\n        1.65, 1.80, 1.60, 1.90, 1.70, 1.75, 1.78, 1.60\n    };\n    int counts[4] = {0, 0, 0, 0};\n    for (int i = 0; i < 8; i++) {\n        double bmi = weights[i] / (heights[i] * heights[i]);\n        const char *cat = classify(bmi);\n        printf(\"%s: weight=%.1fkg height=%.2fm BMI=%.2f (%s)\\n\",\n               names[i], weights[i], heights[i], bmi, cat);\n        if (bmi < 18.5) counts[0]++;\n        else if (bmi < 25.0) counts[1]++;\n        else if (bmi < 30.0) counts[2]++;\n        else counts[3]++;\n    }\n    printf(\"underweight=%d normal=%d overweight=%d obese=%d\\n\",\n           counts[0], counts[1], counts[2], counts[3]);\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-24",
+      "description": "tip calculator, 18% flat tip, bills: 20.00, 45.50, 80.25, 12.75. print 'bill <b>: tip = <t>, total = <t+b>', all 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double bills[] = {20.00, 45.50, 80.25, 12.75};\n    for (int i = 0; i < 4; i++) {\n        double tip = bills[i] * 0.18;\n        double total = bills[i] + tip;\n        printf(\"bill %.2f: tip = %.2f, total = %.2f\\n\", bills[i], tip, total);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-25",
+      "description": "split the tip and bill evenly:\nbill 60.00 among 3 people\nbill 100.00 among 4 people\nbill 45.50 among 2 people\ntip rate 20% on all\nprint 'bill <b> split <n> ways: <per-person> each' (2 decimals)",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double bills[] = {60.00, 100.00, 45.50};\n    int people[] = {3, 4, 2};\n    double tip_rate = 0.20;\n    for (int i = 0; i < 3; i++) {\n        double tip = bills[i] * tip_rate;\n        double total = bills[i] + tip;\n        double per_person = total / people[i];\n        printf(\"bill %.2f split %d ways: %.2f each\\n\", bills[i], people[i], per_person);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-26",
+      "description": "for a $50 bill, show the tip and total at 10%, 15%, 18%, 20%, and 25% tip rates. line: '<rate>% tip on <bill>: tip = <t>, total = <t+bill>', 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    double bill = 50.00;\n    double rates[] = {10.0, 15.0, 18.0, 20.0, 25.0};\n    for (int i = 0; i < 5; i++) {\n        double tip = bill * rates[i] / 100.0;\n        double total = bill + tip;\n        printf(\"%.0f%% tip on %.2f: tip = %.2f, total = %.2f\\n\",\n               rates[i], bill, tip, total);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-27",
+      "description": "score these passwords: 'abc', 'password1', 'P@ssw0rd!', 'Abcdefgh'. Rules: +1 if length>=8, +1 if it has an uppercase letter, +1 if it has a lowercase letter, +1 if it has a digit, +1 if it has a special (non-alphanumeric) character. Label 0-1='weak', 2-3='medium', 4-5='strong'. Print '<password>: score=<n> (<label>)'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\nint score_pw(const char *s) {\n    int score = 0;\n    int has_upper = 0, has_lower = 0, has_digit = 0, has_special = 0;\n    if (strlen(s) >= 8) score++;\n    for (int i = 0; s[i]; i++) {\n        if (isupper((unsigned char)s[i])) has_upper = 1;\n        else if (islower((unsigned char)s[i])) has_lower = 1;\n        else if (isdigit((unsigned char)s[i])) has_digit = 1;\n        else has_special = 1;\n    }\n    score += has_upper + has_lower + has_digit + has_special;\n    return score;\n}\nconst char *label(int score) {\n    if (score <= 1) return \"weak\";\n    if (score <= 3) return \"medium\";\n    return \"strong\";\n}\nint main(void) {\n    const char *pws[] = {\"abc\", \"password1\", \"P@ssw0rd!\", \"Abcdefgh\"};\n    for (int i = 0; i < 4; i++) {\n        int s = score_pw(pws[i]);\n        printf(\"%s: score=%d (%s)\\n\", pws[i], s, label(s));\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-28",
+      "description": "same password scoring rules as usual (length>=8, has upper, has lower, has digit, has special = up to 5 points; 0-1 weak, 2-3 medium, 4-5 strong) but run it on: '12345678', 'Tr0ub4dor&3', 'qwerty', 'N3wY0rk#2024'.",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\nint score_pw(const char *s) {\n    int score = 0;\n    int has_upper = 0, has_lower = 0, has_digit = 0, has_special = 0;\n    if (strlen(s) >= 8) score++;\n    for (int i = 0; s[i]; i++) {\n        if (isupper((unsigned char)s[i])) has_upper = 1;\n        else if (islower((unsigned char)s[i])) has_lower = 1;\n        else if (isdigit((unsigned char)s[i])) has_digit = 1;\n        else has_special = 1;\n    }\n    score += has_upper + has_lower + has_digit + has_special;\n    return score;\n}\nconst char *label(int score) {\n    if (score <= 1) return \"weak\";\n    if (score <= 3) return \"medium\";\n    return \"strong\";\n}\nint main(void) {\n    const char *pws[] = {\"12345678\", \"Tr0ub4dor&3\", \"qwerty\", \"N3wY0rk#2024\"};\n    for (int i = 0; i < 4; i++) {\n        int s = score_pw(pws[i]);\n        printf(\"%s: score=%d (%s)\\n\", pws[i], s, label(s));\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-29",
+      "description": "detailed password audit\npasswords: 'hi', 'letmein123', 'C0mpl3x!Pass', 'aaaaaaaaaaaa', 'X9$kL2@mQ7!zP4'\nfor each print the password, then a line with length, uppercase count, lowercase count, digit count, and special-char count\nscoring: +1 length>=8, +1 length>=12, +1 has upper, +1 has lower, +1 has digit, +1 has special (max 6)\nlabel: 0-2 weak, 3-4 medium, 5-6 strong\nprint 'score=<n> (<label>)' last",
+      "stdin": null,
+      "c": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\nvoid analyze(const char *s) {\n    int len = (int)strlen(s);\n    int upper = 0, lower = 0, digit = 0, special = 0;\n    for (int i = 0; i < len; i++) {\n        unsigned char c = (unsigned char)s[i];\n        if (isupper(c)) upper++;\n        else if (islower(c)) lower++;\n        else if (isdigit(c)) digit++;\n        else special++;\n    }\n    int score = 0;\n    if (len >= 8) score++;\n    if (len >= 12) score++;\n    if (upper > 0) score++;\n    if (lower > 0) score++;\n    if (digit > 0) score++;\n    if (special > 0) score++;\n    const char *label;\n    if (score <= 2) label = \"weak\";\n    else if (score <= 4) label = \"medium\";\n    else label = \"strong\";\n    printf(\"password: %s\\n\", s);\n    printf(\"  length=%d upper=%d lower=%d digit=%d special=%d\\n\",\n           len, upper, lower, digit, special);\n    printf(\"  score=%d (%s)\\n\", score, label);\n}\nint main(void) {\n    const char *pws[] = {\n        \"hi\", \"letmein123\", \"C0mpl3x!Pass\", \"aaaaaaaaaaaa\", \"X9$kL2@mQ7!zP4\"\n    };\n    for (int i = 0; i < 5; i++) {\n        analyze(pws[i]);\n    }\n    return 0;\n}"
+    },
+    {
+      "id": "c-tools-30",
+      "description": "oven temp cheat sheet: convert 350, 400, 425, 450, 475 Fahrenheit to Celsius. C=(F-32)*5/9. '<F> F = <C> C', 2 decimals.",
+      "stdin": null,
+      "c": "#include <stdio.h>\nint main(void) {\n    int temps[] = {350, 400, 425, 450, 475};\n    for (int i = 0; i < 5; i++) {\n        double c = (temps[i] - 32) * 5.0 / 9.0;\n        printf(\"%d F = %.2f C\\n\", temps[i], c);\n    }\n    return 0;\n}"
+    }
+  ]
+}

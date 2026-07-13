@@ -1,0 +1,125 @@
+{
+  "batch": "asm-compute",
+  "items": [
+    {
+      "id": "asm-compute-01",
+      "description": "print the digits 0 to 9 with no spaces then a newline",
+      "stdin": null,
+      "asm": ".section .data\ndigit: .byte 0\nnl: .byte 10\n\n.section .text\n.globl _start\n_start:\n    mov $0, %r12\n    lea digit(%rip), %r13\ndigit_loop:\n    mov %r12, %rax\n    addb $48, %al\n    movb %al, (%r13)\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $1, %rdx\n    syscall\n    inc %r12\n    cmp $10, %r12\n    jl digit_loop\n    mov $1, %rax\n    mov $1, %rdi\n    lea nl(%rip), %rsi\n    mov $1, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "0123456789\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-02",
+      "description": "count down from 9 to 0, printing each number on its own line",
+      "stdin": null,
+      "asm": ".section .data\nbuf: .byte 0, 10\n\n.section .text\n.globl _start\n_start:\n    mov $9, %r12\n    lea buf(%rip), %r13\ncount_loop:\n    mov %r12, %rax\n    addb $48, %al\n    movb %al, (%r13)\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $2, %rdx\n    syscall\n    dec %r12\n    cmp $0, %r12\n    jge count_loop\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-03",
+      "description": "shout this word in caps: banana",
+      "stdin": null,
+      "asm": ".section .data\nword:\n    .ascii \"banana\"\n    .byte 10\nwlen = . - word\n\n.section .text\n.globl _start\n_start:\n    lea word(%rip), %r13\n    mov $0, %r12\nupper_loop:\n    cmp $6, %r12\n    jge upper_done\n    movb (%r13,%r12,1), %al\n    andb $0xDF, %al\n    movb %al, (%r13,%r12,1)\n    inc %r12\n    jmp upper_loop\nupper_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea word(%rip), %rsi\n    mov $wlen, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "BANANA\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-04",
+      "description": "print this word: code",
+      "stdin": null,
+      "asm": ".section .data\nenc: .byte 0x61, 0x6D, 0x66, 0x67, 0x08\nelen = . - enc\n\n.section .text\n.globl _start\n_start:\n    lea enc(%rip), %r13\n    mov $0, %r12\nxor_loop:\n    cmp $elen, %r12\n    jge xor_done\n    movb (%r13,%r12,1), %al\n    xorb $0x02, %al\n    movb %al, (%r13,%r12,1)\n    inc %r12\n    jmp xor_loop\nxor_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea enc(%rip), %rsi\n    mov $elen, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "code\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-05",
+      "description": "reverse the digits of 12345 and print the result",
+      "stdin": null,
+      "asm": ".section .data\nbuf5:\n    .ascii \"12345\"\n    .byte 10\nlen5 = . - buf5\n\n.section .text\n.globl _start\n_start:\n    lea buf5(%rip), %r14\n    mov $0, %r12\n    mov $4, %r13\nrev_loop:\n    cmp %r13, %r12\n    jge rev_done\n    movb (%r14,%r12,1), %al\n    movb (%r14,%r13,1), %bl\n    movb %bl, (%r14,%r12,1)\n    movb %al, (%r14,%r13,1)\n    inc %r12\n    dec %r13\n    jmp rev_loop\nrev_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea buf5(%rip), %rsi\n    mov $len5, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "54321\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-06",
+      "description": "print the letter z sixteen times in a row, then a newline",
+      "stdin": null,
+      "asm": ".section .data\nch: .byte 122\nnl6: .byte 10\n\n.section .text\n.globl _start\n_start:\n    mov $1, %r12\n    mov $4, %r14\ndouble_loop:\n    cmp $0, %r14\n    je print_start\n    shl $1, %r12\n    dec %r14\n    jmp double_loop\nprint_start:\n    mov $0, %r15\n    lea ch(%rip), %r13\nprint_loop:\n    cmp %r12, %r15\n    jge print_done\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $1, %rdx\n    syscall\n    inc %r15\n    jmp print_loop\nprint_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea nl6(%rip), %rsi\n    mov $1, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "zzzzzzzzzzzzzzzz\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-07",
+      "description": "print ababab by alternating the letters a and b, then a newline",
+      "stdin": null,
+      "asm": ".section .data\ncha: .byte 97\nchb: .byte 98\nnl7: .byte 10\n\n.section .text\n.globl _start\n_start:\n    mov $0, %r12\nalt_loop:\n    cmp $6, %r12\n    jge alt_done\n    mov %r12, %rax\n    and $1, %rax\n    cmp $0, %rax\n    jne odd_char\n    lea cha(%rip), %rsi\n    jmp write_char\nodd_char:\n    lea chb(%rip), %rsi\nwrite_char:\n    mov $1, %rax\n    mov $1, %rdi\n    mov $1, %rdx\n    syscall\n    inc %r12\n    jmp alt_loop\nalt_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea nl7(%rip), %rsi\n    mov $1, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "ababab\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-08",
+      "description": "count up from 1 to 5 with no spaces between the digits, then a newline",
+      "stdin": null,
+      "asm": ".section .data\ndigit8: .byte 0\nnl8: .byte 10\n\n.section .text\n.globl _start\n_start:\n    mov $1, %r12\n    lea digit8(%rip), %r13\nd8_loop:\n    cmp $6, %r12\n    jge d8_done\n    mov %r12, %rax\n    addb $48, %al\n    movb %al, (%r13)\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $1, %rdx\n    syscall\n    inc %r12\n    jmp d8_loop\nd8_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea nl8(%rip), %rsi\n    mov $1, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "12345\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-09",
+      "description": "count down from 5 to 1 one line at a time, then print GO",
+      "stdin": null,
+      "asm": ".section .data\nbuf9: .byte 0, 10\ngo9:\n    .ascii \"GO\"\n    .byte 10\ngolen = . - go9\n\n.section .text\n.globl _start\n_start:\n    mov $5, %r12\n    lea buf9(%rip), %r13\nc9_loop:\n    cmp $1, %r12\n    jl c9_done\n    mov %r12, %rax\n    addb $48, %al\n    movb %al, (%r13)\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $2, %rdx\n    syscall\n    dec %r12\n    jmp c9_loop\nc9_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea go9(%rip), %rsi\n    mov $golen, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "5\n4\n3\n2\n1\nGO\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-10",
+      "description": "shout this word in caps: kitten",
+      "stdin": null,
+      "asm": ".section .data\nword10:\n    .ascii \"kitten\"\n    .byte 10\nwlen10 = . - word10\n\n.section .text\n.globl _start\n_start:\n    lea word10(%rip), %r13\n    mov $0, %r12\nu10_loop:\n    cmp $6, %r12\n    jge u10_done\n    movb (%r13,%r12,1), %al\n    andb $0xDF, %al\n    movb %al, (%r13,%r12,1)\n    inc %r12\n    jmp u10_loop\nu10_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea word10(%rip), %rsi\n    mov $wlen10, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "KITTEN\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-11",
+      "description": "print this word: dog",
+      "stdin": null,
+      "asm": ".section .data\nenc11: .byte 0x65, 0x6E, 0x66, 0x0B\nelen11 = . - enc11\n\n.section .text\n.globl _start\n_start:\n    lea enc11(%rip), %r13\n    mov $0, %r12\nx11_loop:\n    cmp $elen11, %r12\n    jge x11_done\n    movb (%r13,%r12,1), %al\n    xorb $0x01, %al\n    movb %al, (%r13,%r12,1)\n    inc %r12\n    jmp x11_loop\nx11_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea enc11(%rip), %rsi\n    mov $elen11, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "dog\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-12",
+      "description": "reverse the letters in hello and print the result",
+      "stdin": null,
+      "asm": ".section .data\nbuf12:\n    .ascii \"hello\"\n    .byte 10\nlen12 = . - buf12\n\n.section .text\n.globl _start\n_start:\n    lea buf12(%rip), %r14\n    mov $0, %r12\n    mov $4, %r13\nr12_loop:\n    cmp %r13, %r12\n    jge r12_done\n    movb (%r14,%r12,1), %al\n    movb (%r14,%r13,1), %bl\n    movb %bl, (%r14,%r12,1)\n    movb %al, (%r14,%r13,1)\n    inc %r12\n    dec %r13\n    jmp r12_loop\nr12_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea buf12(%rip), %rsi\n    mov $len12, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "olleh\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-13",
+      "description": "print a row of 32 asterisks, then a newline",
+      "stdin": null,
+      "asm": ".section .data\nch13: .byte 42\nnl13: .byte 10\n\n.section .text\n.globl _start\n_start:\n    mov $1, %r12\n    mov $5, %r14\nd13_loop:\n    cmp $0, %r14\n    je p13_start\n    shl $1, %r12\n    dec %r14\n    jmp d13_loop\np13_start:\n    mov $0, %r15\n    lea ch13(%rip), %r13\np13_loop:\n    cmp %r12, %r15\n    jge p13_done\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $1, %rdx\n    syscall\n    inc %r15\n    jmp p13_loop\np13_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea nl13(%rip), %rsi\n    mov $1, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "********************************\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-14",
+      "description": "print xoxoxoxo by alternating the letters x and o, then a newline",
+      "stdin": null,
+      "asm": ".section .data\nchx: .byte 120\ncho: .byte 111\nnl14: .byte 10\n\n.section .text\n.globl _start\n_start:\n    mov $0, %r12\na14_loop:\n    cmp $8, %r12\n    jge a14_done\n    mov %r12, %rax\n    and $1, %rax\n    cmp $0, %rax\n    jne o14_char\n    lea chx(%rip), %rsi\n    jmp w14_char\no14_char:\n    lea cho(%rip), %rsi\nw14_char:\n    mov $1, %rax\n    mov $1, %rdi\n    mov $1, %rdx\n    syscall\n    inc %r12\n    jmp a14_loop\na14_done:\n    mov $1, %rax\n    mov $1, %rdi\n    lea nl14(%rip), %rsi\n    mov $1, %rdx\n    syscall\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "xoxoxoxo\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "asm-compute-15",
+      "description": "print the digits 0 through 9, one per line",
+      "stdin": null,
+      "asm": ".section .data\nbuf15: .byte 0, 10\n\n.section .text\n.globl _start\n_start:\n    mov $0, %r12\n    lea buf15(%rip), %r13\nd15_loop:\n    cmp $10, %r12\n    jge d15_done\n    mov %r12, %rax\n    addb $48, %al\n    movb %al, (%r13)\n    mov $1, %rax\n    mov $1, %rdi\n    mov %r13, %rsi\n    mov $2, %rdx\n    syscall\n    inc %r12\n    jmp d15_loop\nd15_done:\n    mov $60, %rax\n    xor %rdi, %rdi\n    syscall\n",
+      "expected_stdout": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+      "expected_exit": 0
+    }
+  ]
+}

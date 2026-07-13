@@ -1,0 +1,185 @@
+{
+  "batch": "c-bits",
+  "items": [
+    {
+      "id": "c-bits-01",
+      "description": "quick, how many bits are turned on in the number 173? just give me the count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 173u;\n    int count = 0;\n    while (x) {\n        count += (int)(x & 1u);\n        x >>= 1;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-02",
+      "description": "does 202 have an even or odd number of 1-bits? print 'even' or 'odd'",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 202u;\n    int count = 0;\n    while (x) {\n        count += (int)(x & 1u);\n        x >>= 1;\n    }\n    if (count % 2 == 0) {\n        puts(\"even\");\n    } else {\n        puts(\"odd\");\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-03",
+      "description": "is 64 a power of two? print yes or no",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 64u;\n    int is_pow2 = (x != 0) && ((x & (x - 1u)) == 0u);\n    puts(is_pow2 ? \"yes\" : \"no\");\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-04",
+      "description": "start with 9, turn on bit 4 (0-indexed), print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 9u;\n    x |= (1u << 4);\n    printf(\"%u\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-05",
+      "description": "take 45, clear bit 2 (0-indexed), print what's left",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 45u;\n    x &= ~(1u << 2);\n    printf(\"%u\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-06",
+      "description": "flip bit 1 of 12 and print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 12u;\n    x ^= (1u << 1);\n    printf(\"%u\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-07",
+      "description": "a = 17, b = 42. swap them with xor, no temp var. print both as 'a=.. b=..'",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int a = 17u;\n    unsigned int b = 42u;\n    a ^= b;\n    b ^= a;\n    a ^= b;\n    printf(\"a=%u b=%u\\n\", a, b);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-08",
+      "description": "print 214 as an 8-bit binary string, e.g. 11010110",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 214u;\n    for (int i = 7; i >= 0; i--) {\n        putchar((x & (1u << i)) ? '1' : '0');\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-09",
+      "description": "shift 3 left by 5 bits, print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 3u;\n    x <<= 5;\n    printf(\"%u\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-10",
+      "description": "shift 240 right by 4 bits (unsigned), print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 240u;\n    x >>= 4;\n    printf(\"%u\\n\", x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-11",
+      "description": "what bit position is the highest set bit in 300? (bit 0 = least significant) print the number",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 300u;\n    int pos = -1;\n    for (int i = 0; i < 32; i++) {\n        if (x & (1u << i)) {\n            pos = i;\n        }\n    }\n    printf(\"%d\\n\", pos);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-12",
+      "description": "isolate the lowest set bit of 44 using x & -x, print the value",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 44u;\n    unsigned int low = x & (-x);\n    printf(\"%u\\n\", low);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-13",
+      "description": "reverse the bit order of the byte 0xB4 (180 decimal), print the result in decimal",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned char x = 0xB4u;\n    unsigned char r = 0;\n    for (int i = 0; i < 8; i++) {\n        r = (unsigned char)((r << 1) | ((x >> i) & 1u));\n    }\n    printf(\"%u\\n\", (unsigned int)r);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-14",
+      "description": "rotate the byte 0x1D left by 3 bits, print the decimal result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned char x = 0x1Du;\n    unsigned char r = (unsigned char)((x << 3) | (x >> 5));\n    printf(\"%u\\n\", (unsigned int)r);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-15",
+      "description": "rotate the byte 0xC7 right by 2 bits, print the decimal result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned char x = 0xC7u;\n    unsigned char r = (unsigned char)((x >> 2) | (x << 6));\n    printf(\"%u\\n\", (unsigned int)r);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-16",
+      "description": "convert 23 to gray code (x ^ (x >> 1)) and print the decimal result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 23u;\n    unsigned int gray = x ^ (x >> 1);\n    printf(\"%u\\n\", gray);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-17",
+      "description": "decode the gray code value 28 back to plain binary, print the decimal result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int gray = 28u;\n    unsigned int mask = gray;\n    while (mask) {\n        mask >>= 1;\n        gray ^= mask;\n    }\n    printf(\"%u\\n\", gray);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-18",
+      "description": "count the trailing zero bits in 176, print the count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 176u;\n    int count = 0;\n    while ((x & 1u) == 0u) {\n        count++;\n        x >>= 1;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-19",
+      "description": "treating 300 as a 32-bit unsigned int, how many leading zero bits does it have? print the count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 300u;\n    int count = 0;\n    for (int i = 31; i >= 0; i--) {\n        if ((x >> i) & 1u) {\n            break;\n        }\n        count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-20",
+      "description": "hamming distance between 58 and 37 -- how many bits differ? print the count",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int a = 58u;\n    unsigned int b = 37u;\n    unsigned int d = a ^ b;\n    int count = 0;\n    while (d) {\n        count += (int)(d & 1u);\n        d >>= 1;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-21",
+      "description": "print 2500 as a 16-bit binary string:\nvalue = 2500, width = 16\nmost-significant bit first, no separators, then a newline",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 2500u;\n    for (int i = 15; i >= 0; i--) {\n        putchar((x & (1u << i)) ? '1' : '0');\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-22",
+      "description": "take 183, set its rightmost 0 bit to 1 (trick: x | (x + 1)), print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 183u;\n    unsigned int r = x | (x + 1u);\n    printf(\"%u\\n\", r);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-23",
+      "description": "clear the rightmost set bit of 108 (trick: x & (x - 1)), print the result",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 108u;\n    unsigned int r = x & (x - 1u);\n    printf(\"%u\\n\", r);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-24",
+      "description": "list the 0-indexed bit positions set to 1 in 90, ascending order, comma-separated, no spaces, no trailing comma",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int x = 90u;\n    int first = 1;\n    for (int i = 0; i < 8; i++) {\n        if (x & (1u << i)) {\n            if (!first) {\n                putchar(',');\n            }\n            printf(\"%d\", i);\n            first = 0;\n        }\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-25",
+      "description": "combine a high nibble 0xA and low nibble 0x5 into one byte (high<<4 | low). print like: 165 (0xa5)",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint main(void) {\n    unsigned int high = 0xAu;\n    unsigned int low = 0x5u;\n    unsigned int r = (high << 4) | low;\n    printf(\"%u (0x%x)\\n\", r, r);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-26",
+      "description": "for each byte 10, 45, 128, 200, 255, 0 (in that order) print one line:\ndecimal, 0x + 2-digit hex, 8-bit binary, then bits=<popcount> lead0=<leading zeros> trail0=<trailing zeros>\nafter all six lines print total_bits=<sum of the six popcounts>",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nint popcount8(unsigned int v) {\n    int count = 0;\n    for (int i = 0; i < 8; i++) {\n        if (v & (1u << i)) {\n            count++;\n        }\n    }\n    return count;\n}\n\nint trailing_zeros8(unsigned int v) {\n    int count = 0;\n    for (int i = 0; i < 8; i++) {\n        if (v & (1u << i)) {\n            break;\n        }\n        count++;\n    }\n    return count;\n}\n\nint leading_zeros8(unsigned int v) {\n    int count = 0;\n    for (int i = 7; i >= 0; i--) {\n        if (v & (1u << i)) {\n            break;\n        }\n        count++;\n    }\n    return count;\n}\n\nvoid print_binary8(unsigned int v) {\n    for (int i = 7; i >= 0; i--) {\n        putchar((v & (1u << i)) ? '1' : '0');\n    }\n}\n\nint main(void) {\n    unsigned int values[6] = {10u, 45u, 128u, 200u, 255u, 0u};\n    int total_bits = 0;\n    for (int i = 0; i < 6; i++) {\n        unsigned int v = values[i];\n        printf(\"%3u 0x%02x \", v, v);\n        print_binary8(v);\n        printf(\" bits=%d lead0=%d trail0=%d\\n\",\n               popcount8(v), leading_zeros8(v), trailing_zeros8(v));\n        total_bits += popcount8(v);\n    }\n    printf(\"total_bits=%d\\n\", total_bits);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-27",
+      "description": "print a gray code table for i = 0..15:\nheader line: idx bin4  gray bin4  check\nper row: i, i as 4-bit binary, gray code of i (i xor (i>>1)) as decimal, gray code as 4-bit binary, and ok (decoding it always returns i)\nfinish with: checks_ok=16/16",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary_n(unsigned int v, int bits) {\n    for (int i = bits - 1; i >= 0; i--) {\n        putchar((v & (1u << i)) ? '1' : '0');\n    }\n}\n\nunsigned int gray_encode(unsigned int x) {\n    return x ^ (x >> 1);\n}\n\nunsigned int gray_decode(unsigned int g) {\n    unsigned int mask = g;\n    while (mask) {\n        mask >>= 1;\n        g ^= mask;\n    }\n    return g;\n}\n\nint main(void) {\n    printf(\"idx bin4  gray bin4  check\\n\");\n    int ok_count = 0;\n    for (unsigned int i = 0; i < 16; i++) {\n        unsigned int g = gray_encode(i);\n        unsigned int back = gray_decode(g);\n        int matched = (back == i);\n        printf(\"%2u  \", i);\n        print_binary_n(i, 4);\n        printf(\"  %2u  \", g);\n        print_binary_n(g, 4);\n        printf(\"  %s\\n\", matched ? \"ok\" : \"bad\");\n        if (matched) {\n            ok_count++;\n        }\n    }\n    printf(\"checks_ok=%d/16\\n\", ok_count);\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-28",
+      "description": "take the 32-bit value 0xDEADBEEF, reverse the bit order (bit0<->bit31, bit1<->bit30, ...):\nprint 'original: 0x' + 8 hex digits, then its full 32-bit binary on the next line\nprint 'reversed: 0x' + 8 hex digits, then its full 32-bit binary on the next line\nprint popcount_original=<n> popcount_reversed=<n> (always equal, it's just a bit permutation)",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nunsigned int reverse_bits32(unsigned int x) {\n    unsigned int result = 0u;\n    for (int i = 0; i < 32; i++) {\n        result <<= 1;\n        result |= (x & 1u);\n        x >>= 1;\n    }\n    return result;\n}\n\nvoid print_binary32(unsigned int v) {\n    for (int i = 31; i >= 0; i--) {\n        putchar((v & (1u << i)) ? '1' : '0');\n    }\n}\n\nint popcount32(unsigned int v) {\n    int count = 0;\n    while (v) {\n        count += (int)(v & 1u);\n        v >>= 1;\n    }\n    return count;\n}\n\nint main(void) {\n    unsigned int original = 0xDEADBEEFu;\n    unsigned int reversed = reverse_bits32(original);\n\n    printf(\"original: 0x%08x\\n\", original);\n    print_binary32(original);\n    putchar('\\n');\n\n    printf(\"reversed: 0x%08x\\n\", reversed);\n    print_binary32(reversed);\n    putchar('\\n');\n\n    printf(\"popcount_original=%d popcount_reversed=%d\\n\",\n           popcount32(original), popcount32(reversed));\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-29",
+      "description": "simulate a 16-bit register starting at 0. print the state labeled 'start', then after each step below print the label, the full 16-bit binary, and the decimal value in parens:\n1. set bit 5\n2. set bit 2\n3. toggle bit 5\n4. clear bit 2\n5. set bit 10\n6. toggle bit 0\n7. clear bit 10",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nvoid print_binary16(unsigned int v) {\n    for (int i = 15; i >= 0; i--) {\n        putchar((v & (1u << i)) ? '1' : '0');\n    }\n}\n\nvoid report(const char *label, unsigned int reg) {\n    printf(\"%-14s \", label);\n    print_binary16(reg);\n    printf(\" (%u)\\n\", reg);\n}\n\nint main(void) {\n    unsigned int reg = 0u;\n    report(\"start\", reg);\n\n    reg |= (1u << 5);\n    report(\"set bit5\", reg);\n\n    reg |= (1u << 2);\n    report(\"set bit2\", reg);\n\n    reg ^= (1u << 5);\n    report(\"toggle bit5\", reg);\n\n    reg &= ~(1u << 2);\n    report(\"clear bit2\", reg);\n\n    reg |= (1u << 10);\n    report(\"set bit10\", reg);\n\n    reg ^= (1u << 0);\n    report(\"toggle bit0\", reg);\n\n    reg &= ~(1u << 10);\n    report(\"clear bit10\", reg);\n\n    return 0;\n}\n"
+    },
+    {
+      "id": "c-bits-30",
+      "description": "take the byte 0x9A. print a header 'byte=<dec> (0x<hex>) bits=<popcount>' then a column header 'k  left  left_bin  right  right_bin'. for k=0..7 print a row with k, rotate-left(x,k) decimal+binary, rotate-right(x,k) decimal+binary. end with popcount_consistent=yes (rotation never changes the bit count)",
+      "stdin": null,
+      "c": "#include <stdio.h>\n\nunsigned char rotl8(unsigned char x, int k) {\n    return (unsigned char)((x << k) | (x >> (8 - k)));\n}\n\nunsigned char rotr8(unsigned char x, int k) {\n    return (unsigned char)((x >> k) | (x << (8 - k)));\n}\n\nvoid print_binary8(unsigned int v) {\n    for (int i = 7; i >= 0; i--) {\n        putchar((v & (1u << i)) ? '1' : '0');\n    }\n}\n\nint popcount8(unsigned int v) {\n    int count = 0;\n    for (int i = 0; i < 8; i++) {\n        if (v & (1u << i)) {\n            count++;\n        }\n    }\n    return count;\n}\n\nint main(void) {\n    unsigned char x = 0x9Au;\n    int base_bits = popcount8(x);\n    int consistent = 1;\n\n    printf(\"byte=%u (0x%02x) bits=%d\\n\", (unsigned int)x, (unsigned int)x, base_bits);\n    printf(\"k  left  left_bin  right  right_bin\\n\");\n\n    for (int k = 0; k < 8; k++) {\n        unsigned char left = rotl8(x, k);\n        unsigned char right = rotr8(x, k);\n        printf(\"%d  %3u  \", k, (unsigned int)left);\n        print_binary8(left);\n        printf(\"  %3u  \", (unsigned int)right);\n        print_binary8(right);\n        putchar('\\n');\n        if (popcount8(left) != base_bits || popcount8(right) != base_bits) {\n            consistent = 0;\n        }\n    }\n\n    printf(\"popcount_consistent=%s\\n\", consistent ? \"yes\" : \"no\");\n    return 0;\n}\n"
+    }
+  ]
+}
